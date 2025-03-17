@@ -1,4 +1,4 @@
-import model.greet
+package model
 
 object Main {
   def main(args: Array[String]): Unit = {
