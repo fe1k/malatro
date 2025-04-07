@@ -17,7 +17,7 @@ class CardTest extends munit.FunSuite {
   }
 
   test("equals - identical cards should be equal"){
-    assertEquals(aceOfClubs, aceOfClubs)
+    assertEquals(aceOfClubs, new Card(Ace, Club))
   }
 
   test("equals - different suits should make cards unequal"){
