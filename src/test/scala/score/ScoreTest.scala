@@ -30,4 +30,12 @@ class ScoreTest extends munit.FunSuite {
   test("equals - completely different scores should be unequal"){
     assertNotEquals(score, scoreDiff)
   }
+  
+  test("getChips - should return the correct chip amount as Int type"){
+    assertEquals(score.getChips, 127)
+  }
+  
+  test("getMult - should return the correct mult amount as Int type"){
+    assertEquals(score.getMult, 10)
+  }
 }
