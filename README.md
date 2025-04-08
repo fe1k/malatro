@@ -11,9 +11,20 @@ Its main purpose is to serve as an educational tool, teaching foundational progr
 
 ## For Students
 
-The remainder of this README is yours to complete. Take this opportunity to describe your
-contributions, the design decisions you've made, and any other information you deem necessary.
+### About Entrega Parcial 1
 
+Still a lot of work to be done! Some key decisions that have been made:
+
+- Suits and ranks are implemented with objects, because we don't need multiple instances of them.
+- Ace object has an unique attribute "secondaryOrder". This may change in the future, but for now it's a reminder that aces can have different orders according to context.
+- All jokers are implemented as classes as it was assumed that you can have 2 copies of the same joker in your hand. This also allows extensibility if jokers like Showman (from the actual game) are introduced to the project.
+
+Some things that are missing due to time issues are:
+
+- Tests for every different joker (just implemented a failing test for Devious Joker)
+- More methods for every class (and their tests)
+- More tests for different situations
+- Documentation of some classes/methods
 
 
 <div style="text-align:center;">
