@@ -1,7 +1,10 @@
 package jokers
 
+import cards.Card
 import hand.Hand
 import score.Score
+
+import scala.collection.mutable.ArrayBuffer
 
 /** Abstract base class for implementing jokers
  *
@@ -24,11 +27,8 @@ abstract class AbstractJoker(val description: String) extends Joker {
       false
     }
   }
-
-  /** Getter for description */
+  
   def getDescription: String = description
 
-  def shouldApplyEffect(hand: Hand): (Boolean, Int)
-
-  def applyEffect(score: Score): Score
+  def applyEffect(playedCards: ArrayBuffer[Card], score: Score): Score
 }

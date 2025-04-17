@@ -16,4 +16,9 @@ class JokerTest extends munit.FunSuite {
   test("equals - jokers with different description should be unequal"){
     assertNotEquals(joker, differentJoker)
   }
+
+  test("getDescription - should return the correct description as String"){
+    assertEquals(joker.getDescription,
+      "+100 Chips if played hand contains a Straight")
+  }
 }

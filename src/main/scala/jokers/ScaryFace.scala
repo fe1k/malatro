@@ -1,11 +1,13 @@
 package jokers
 
+import cards.Card
 import hand.Hand
 import score.Score
 
+import scala.collection.mutable.ArrayBuffer
+
 class ScaryFace
   extends AbstractJoker("Played face cards give +30 Chips when scored") {
-  def shouldApplyEffect(hand: Hand): (Boolean, Int) = (true, 1)
 
-  def applyEffect(score: Score): Score = Score(0, 0)
+  def applyEffect(playedCards: ArrayBuffer[Card], score: Score): Score = Score(0,0)
 }

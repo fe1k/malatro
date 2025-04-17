@@ -1,7 +1,10 @@
 package jokers
 
+import cards.Card
 import hand.Hand
 import score.Score
+
+import scala.collection.mutable.ArrayBuffer
 
 /** Base trait for jokers
  *
@@ -11,17 +14,8 @@ import score.Score
 trait Joker {
   val description: String
 
-  /** Determines if the effect triggers and how many times it should.
-   *
-   * @param hand The Hand that is played
-   *
-   * @return Tuple where:
-   *         - First element is a Boolean that dictates if the effect should
-   *         trigger.
-   *         - Second element is an Int which represents the amount of cards that
-   *         trigger this effect.
-   */
-  def shouldApplyEffect(hand: Hand): (Boolean, Int)
+  /** Getter for description */
+  def getDescription: String
 
   /** Applies joker's effect.
    *
@@ -29,5 +23,5 @@ trait Joker {
    *
    * @return A new Score, after triggering the joker's effect
    */
-  def applyEffect(score: Score): Score
+  def applyEffect(playedCards: ArrayBuffer[Card], score: Score): Score
 }
