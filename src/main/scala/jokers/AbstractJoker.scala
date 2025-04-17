@@ -27,7 +27,7 @@ abstract class AbstractJoker(val description: String) extends Joker {
       false
     }
   }
-  
+
   def getDescription: String = description
 
   def applyEffect(playedCards: ArrayBuffer[Card], score: Score): Score

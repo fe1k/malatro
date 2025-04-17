@@ -79,7 +79,7 @@ class EvenStevenTest extends munit.FunSuite {
     assertEquals(result.getChips, 30)
   }
 
-  test("applyEffect - Three of a Kind (J,J,J) should not add multiplier") {
+  test("applyEffect - Played hand without even cards should not add multiplier") {
     initialScore = Score(30, 3)
     result = joker.applyEffect(threeJacks, initialScore)
     assertEquals(result, initialScore)
