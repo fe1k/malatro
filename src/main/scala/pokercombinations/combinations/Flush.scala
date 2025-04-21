@@ -1,4 +1,4 @@
-package pokercombinations
+package pokercombinations.combinations
 
 import cards.Card
 import pokercombinations.checkers.FlushChecker

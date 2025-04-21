@@ -1,10 +1,11 @@
-package pokercombinations
+package pokercombinations.combinations
 
 import cards.Card
-import cards.ranks.{Ace, Two, Three, Four, Five, Six, Seven, Eight, Nine, Ten, Jack, Queen, King}
-import cards.suits.{Heart, Diamond, Spade, Club}
-import scala.collection.mutable.ArrayBuffer
+import cards.ranks.*
+import cards.suits.{Club, Diamond, Heart, Spade}
 import munit.FunSuite
+
+import scala.collection.mutable.ArrayBuffer
 
 class StraightTest extends munit.FunSuite {
   var normalStraight: ArrayBuffer[Card] = _

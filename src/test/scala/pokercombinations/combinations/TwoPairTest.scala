@@ -1,11 +1,11 @@
-package pokercombinations
+package pokercombinations.combinations
 
 import cards.Card
-import cards.ranks.{Ace, Eight, Five, King, Queen, Seven, Six}
+import cards.ranks.*
 import cards.suits.{Club, Diamond, Heart, Spade}
+import munit.FunSuite
 
 import scala.collection.mutable.ArrayBuffer
-import munit.FunSuite
 
 class TwoPairTest extends munit.FunSuite {
   var validTwoPair: ArrayBuffer[Card] = _

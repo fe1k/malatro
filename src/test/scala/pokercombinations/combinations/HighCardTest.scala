@@ -1,11 +1,11 @@
-package pokercombinations
+package pokercombinations.combinations
 
 import cards.Card
-import cards.ranks.{Ace, Four, Jack, King, Seven, Three, Two}
+import cards.ranks.*
 import cards.suits.{Club, Diamond, Heart, Spade}
+import munit.FunSuite
 
 import scala.collection.mutable.ArrayBuffer
-import munit.FunSuite
 
 class HighCardTest extends munit.FunSuite {
   var highCardHand: ArrayBuffer[Card] = _

@@ -1,11 +1,11 @@
-package pokercombinations
+package pokercombinations.combinations
 
 import cards.Card
-import cards.ranks.{Ace, Five, Four, Jack, King, Nine, Queen, Seven, Six, Ten, Three, Two}
+import cards.ranks.*
 import cards.suits.{Club, Diamond, Heart, Spade}
+import munit.FunSuite
 
 import scala.collection.mutable.ArrayBuffer
-import munit.FunSuite
 
 class FlushTest extends munit.FunSuite {
   var validFlush: ArrayBuffer[Card] = _
