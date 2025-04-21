@@ -11,4 +11,16 @@ object GroupChecker {
     val rankCounts: mutable.Map[Rank, Int] = mutable.Map.empty
     rankCounts
   }
+
+  def hasGroupOfSize(cards: ArrayBuffer[Card], n: Int): Boolean = {
+    true
+  }
+
+  def hasMultipleGroups(
+                         cards: ArrayBuffer[Card],
+                         groupSize: Int,
+                         minGroups: Int = 2
+                       ): Boolean = {
+    true
+  }
 }
