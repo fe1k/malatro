@@ -11,20 +11,36 @@ Its main purpose is to serve as an educational tool, teaching foundational progr
 
 ## For Students
 
-### About Entrega Parcial 1
+### About Entrega Parcial 2
 
-Still a lot of work to be done! Some key decisions that have been made:
+#### Combinations
+I've lost count of how much time I've spent trying to figure out how to reuse code for implementing poker hand combinations. Most of the code was essentially the same, so I identified three types of combinations:
 
-- Suits and ranks are implemented with objects, because we don't need multiple instances of them.
-- Ace object has an unique attribute "secondaryOrder". This may change in the future, but for now it's a reminder that aces can have different orders according to context.
-- All jokers are implemented as classes as it was assumed that you can have 2 copies of the same joker in your hand. This also allows extensibility if jokers like Showman (from the actual game) are introduced to the project.
+Flushes (Straight Flush and Flush)
+
+Straights (Straight Flush and Straight)
+
+Groups (all other combinations).
+
+What I wanted to do was create a trait for each type and then use mixins. However, this wouldn’t work because I’d still have to implement the same functions for each class extending those traits, meaning code repetition.
+
+So, are abstract classes the solution? Unfortunately, no. The problem arises with Straight Flush, since a class can’t extend two different abstract classes (or at least, I don’t know how to do that).
+
+What I ended up doing was creating helper objects with these shared methods. I’m not entirely happy with this approach, but it was the only way I could think of to avoid repeating code (and I really didn’t want to duplicate code!).
+
+#### Check combinations
+
+To check combinations, I implemented an object HandEvaluator that checks every combination in order. Again, I don't really like how this is implemented, but, for now, it serves it purpose pretty well.
+
+Big refactors may be coming in future Entregas!
+
+#### Missing stuff
 
 Some things that are missing due to time issues are:
 
-- Tests for every different joker (just implemented a failing test for Devious Joker)
-- More methods for every class (and their tests)
-- More tests for different situations
-- Documentation of some classes/methods
+- Documentation
+- Some more methods for every class (and their tests) e.g. Equals for every combination
+- Implement Jokers (still haven't done that!)
 
 
 <div style="text-align:center;">
