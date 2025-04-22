@@ -48,7 +48,7 @@ class PairTest extends munit.FunSuite {
     assert(combination.isCombination(twoPair))
   }
 
-  test("isCombination - should reject three of a kind") {
+  test("isCombination - should reject other hands") {
     val combination = new Pair
     assert(!combination.isCombination(threeOfAKind))
   }

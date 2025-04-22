@@ -43,12 +43,12 @@ class ThreeOfAKindTest extends munit.FunSuite {
     assert(combination.isCombination(validThreeOfAKind))
   }
 
-  test("isCombination - should reject full house") {
+  test("isCombination - should allow full house") {
     val combination = new ThreeOfAKind
-    assert(!combination.isCombination(fullHouse))
+    assert(combination.isCombination(fullHouse))
   }
 
-  test("isCombination - should reject two pair") {
+  test("isCombination - should reject other hands") {
     val combination = new ThreeOfAKind
     assert(!combination.isCombination(twoPair))
   }

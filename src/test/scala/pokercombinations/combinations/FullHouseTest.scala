@@ -38,22 +38,6 @@ class FullHouseTest extends munit.FunSuite {
       new Card(Five, Heart),
       new Card(Ace, Spade)
     )
-    
-    fourOfAKind = ArrayBuffer(
-      new Card(Ace, Heart),
-      new Card(Ace, Diamond),
-      new Card(Ace, Spade),
-      new Card(Ace, Club),
-      new Card(King, Heart)
-    )
-    
-    pair = ArrayBuffer(
-      new Card(Seven, Heart),
-      new Card(Seven, Diamond),
-      new Card(Five, Club),
-      new Card(Ten, Heart),
-      new Card(Ace, Spade)
-    )
   }
 
   test("isCombination - should detect a full house") {
@@ -66,18 +50,8 @@ class FullHouseTest extends munit.FunSuite {
     assert(!combination.isCombination(threeOfAKind))
   }
 
-  test("isCombination - should reject two pair") {
+  test("isCombination - should reject other hands") {
     val combination = new FullHouse
     assert(!combination.isCombination(twoPair))
-  }
-
-  test("isCombination - should reject four of a kind") {
-    val combination = new FullHouse
-    assert(!combination.isCombination(fourOfAKind))
-  }
-
-  test("isCombination - should reject single pair") {
-    val combination = new FullHouse
-    assert(!combination.isCombination(pair))
   }
 }

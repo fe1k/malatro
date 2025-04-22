@@ -6,6 +6,6 @@ import scala.collection.mutable.ArrayBuffer
 
 object FlushChecker {
   def isFlush(cards: ArrayBuffer[Card]): Boolean = {
-    true
+    cards.map(_.suit).distinct.size == 1 && cards.size == 5
   }
 }

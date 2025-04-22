@@ -36,6 +36,6 @@ class HighCardTest extends munit.FunSuite {
   
   test("isCombination - should accept any combination") {
     val combination = new HighCard
-    assert(!combination.isCombination(pairHand))
+    assert(combination.isCombination(pairHand))
   }
 }

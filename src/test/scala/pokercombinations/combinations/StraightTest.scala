@@ -80,7 +80,7 @@ class StraightTest extends munit.FunSuite {
     assert(combination.isCombination(aceHighStraight))
   }
 
-  test("isCombination - should accept straight flush") {
+  test("isCombination - should allow straight flush") {
     val combination = new Straight
     assert(combination.isCombination(straightFlush))
   }

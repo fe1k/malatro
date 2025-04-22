@@ -9,18 +9,26 @@ import scala.collection.mutable.ArrayBuffer
 object GroupChecker {
   def countRanks(cards: ArrayBuffer[Card]): mutable.Map[Rank, Int] = {
     val rankCounts: mutable.Map[Rank, Int] = mutable.Map.empty
+
+    for (card <- cards){
+      if(rankCounts.contains(card.getRank)) {
+        rankCounts(card.getRank) += 1
+      } else {
+        rankCounts(card.getRank) = 1
+      }
+    }
+
     rankCounts
   }
 
   def hasGroupOfSize(cards: ArrayBuffer[Card], n: Int): Boolean = {
-    true
+    countRanks(cards).values.exists(_ == n)
   }
 
   def hasMultipleGroups(
                          cards: ArrayBuffer[Card],
-                         groupSize: Int,
-                         minGroups: Int = 2
+                         groupSize: Int
                        ): Boolean = {
-    true
+    countRanks(cards).values.count(_ == groupSize) == 2
   }
 }
