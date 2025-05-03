@@ -1,11 +1,11 @@
-package pokercombinations.checkers
+package pokercombinations.combinations
 
 import cards.Card
 import cards.ranks.Ace
 
 import scala.collection.mutable.ArrayBuffer
 
-object StraightChecker {
+abstract class AbstractStraight extends PokerCombination {
   def isStraight(cards: ArrayBuffer[Card]): Boolean = {
     val orders: ArrayBuffer[Int] = ArrayBuffer[Int]()
 

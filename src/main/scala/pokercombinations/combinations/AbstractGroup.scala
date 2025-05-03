@@ -1,4 +1,4 @@
-package pokercombinations.checkers
+package pokercombinations.combinations
 
 import cards.Card
 import cards.ranks.Rank
@@ -6,8 +6,10 @@ import cards.ranks.Rank
 import scala.collection.mutable
 import scala.collection.mutable.ArrayBuffer
 
-object GroupChecker {
-  def countRanks(cards: ArrayBuffer[Card]): mutable.Map[Rank, Int] = {
+abstract class AbstractGroup extends PokerCombination {
+  def isCombination(cards: ArrayBuffer[Card]): Boolean
+
+  protected def countRanks(cards: ArrayBuffer[Card]): mutable.Map[Rank, Int] = {
     val rankCounts: mutable.Map[Rank, Int] = mutable.Map.empty
 
     for (card <- cards){
@@ -21,11 +23,11 @@ object GroupChecker {
     rankCounts
   }
 
-  def hasGroupOfSize(cards: ArrayBuffer[Card], n: Int): Boolean = {
+  protected def hasGroupOfSize(cards: ArrayBuffer[Card], n: Int): Boolean = {
     countRanks(cards).values.exists(_ == n)
   }
 
-  def hasMultipleGroups(
+  protected def hasMultipleGroups(
                          cards: ArrayBuffer[Card],
                          groupSize: Int
                        ): Boolean = {
