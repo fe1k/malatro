@@ -1,7 +1,6 @@
 package jokers
 
 import cards.Card
-import hand.Hand
 import score.Score
 
 import scala.collection.mutable.ArrayBuffer

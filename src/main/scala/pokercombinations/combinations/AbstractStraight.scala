@@ -5,7 +5,22 @@ import cards.ranks.Ace
 
 import scala.collection.mutable.ArrayBuffer
 
+/** Abstract base class for straight-based poker combinations.
+ *
+ * This class provides a shared utility method to detect a straight in a given
+ * set of cards. A straight is a sequence of five cards with consecutive ranks.
+ * The Ace may be treated as either low (1) or high (14), using
+ * `Ace.secondaryOrder` to support both cases.
+ *
+ * Concrete subclasses must implement their own logic in `isCombination`.
+ */
 abstract class AbstractStraight extends PokerCombination {
+
+  /** Determines whether the given set of cards contains a straight.
+   *
+   * @param cards Cards to evaluate.
+   * @return True if a straight is found, false otherwise.
+   */
   def isStraight(cards: ArrayBuffer[Card]): Boolean = {
     val orders: ArrayBuffer[Int] = ArrayBuffer[Int]()
 

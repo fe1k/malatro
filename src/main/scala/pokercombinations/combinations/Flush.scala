@@ -5,10 +5,27 @@ import score.Score
 
 import scala.collection.mutable.ArrayBuffer
 
+
+/** Represents the "Flush" poker combination.
+ *
+ * A flush is a poker hand where all five cards share the same suit,
+ * regardless of their rank order.
+ *
+ *
+ * Flush is a concrete implementation of `AbstractFlush` and uses its helper
+ * method `isFlush` to detect if the given cards form a flush.
+ *
+ * @constructor Creates a Flush combination with a base score of 35 Chips and 4 Mult.
+ */
 class Flush extends AbstractFlush {
   val name: String = "Flush"
   val baseScore: Score = new Score(35, 4)
 
+  /** Determines whether the given cards form a flush.
+   *
+   * @param cards Cards to evaluate.
+   * @return True if all cards are of the same suit and there are exactly five cards.
+   */
   def isCombination(cards: ArrayBuffer[Card]): Boolean = {
     isFlush(cards)
   }

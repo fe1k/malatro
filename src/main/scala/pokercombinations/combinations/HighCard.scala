@@ -5,10 +5,24 @@ import score.Score
 
 import scala.collection.mutable.ArrayBuffer
 
+/** Represents the "High Card" poker combination.
+ *
+ * A High Card hand is what a player has when no other poker combination is achieved.
+ *
+ * Unlike other combinations, this always returns true for `isCombination` since
+ * it serves as the default case when no other combinations are present.
+ *
+ * @constructor Creates a High Card combination with a base score of 5 Chips and 1 Mult.
+ */
 class HighCard extends PokerCombination {
   val name: String = "High Card"
   val baseScore: Score = new Score(5, 1)
 
+  /** Always returns true as this serves as the default combination.
+   *
+   * @param cards Cards to evaluate (unused, as any hand has a high card)
+   * @return Always true, since every hand contains at least a high card
+   */
   def isCombination(cards: ArrayBuffer[Card]): Boolean = {
     true
   }

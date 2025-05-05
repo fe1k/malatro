@@ -4,9 +4,24 @@ import cards.Card
 
 import scala.collection.mutable.ArrayBuffer
 
+/** Abstract base class for flush-based poker combinations.
+ *
+ * This class provides a shared utility method to check for a flush,
+ * which is used by concrete subclasses (e.g. Flush, Straight Flush).
+ * A flush is defined as a set of 5 cards all having the same suit.
+ *
+ * Concrete subclasses must implement their own logic in `isCombination`.
+ */
 abstract class AbstractFlush extends PokerCombination {
   def isCombination(cards: ArrayBuffer[Card]): Boolean
-  
+
+  /** Checks if the given cards form a flush.
+   *
+   * A flush is 5 cards with the same suit.
+   *
+   * @param cards Cards to evaluate.
+   * @return True if the cards form a flush, false otherwise.
+   */
   def isFlush(cards: ArrayBuffer[Card]): Boolean = {
     cards.map(_.suit).distinct.size == 1 && cards.size == 5
   }
