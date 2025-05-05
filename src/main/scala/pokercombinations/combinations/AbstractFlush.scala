@@ -12,7 +12,7 @@ import scala.collection.mutable.ArrayBuffer
  *
  * Concrete subclasses must implement their own logic in `isCombination`.
  */
-abstract class AbstractFlush extends PokerCombination {
+abstract class AbstractFlush extends AbstractPokerCombination {
   def isCombination(cards: ArrayBuffer[Card]): Boolean
 
   /** Checks if the given cards form a flush.

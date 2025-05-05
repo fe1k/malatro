@@ -14,7 +14,7 @@ import scala.collection.mutable.ArrayBuffer
  *
  * Concrete subclasses must implement their own logic in `isCombination`.
  */
-abstract class AbstractStraight extends PokerCombination {
+abstract class AbstractStraight extends AbstractPokerCombination {
 
   /** Determines whether the given set of cards contains a straight.
    *

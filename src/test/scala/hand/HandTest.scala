@@ -1,16 +1,19 @@
 package hand
 
 import cards.Card
-import cards.ranks.{Ace, Three, Two}
-import cards.suits.{Diamond, Heart, Spade}
+import cards.ranks.{Ace, Four, King, Three, Two}
+import cards.suits.{Club, Diamond, Heart, Spade}
 import jokers.{DeviousJoker, EvenSteven, Joker}
+import munit.FunSuite
 
 import scala.collection.mutable.ArrayBuffer
 
-class HandTest extends munit.FunSuite {
+class HandTest extends FunSuite {
   var aceOfSpades: Card = _
   var twoOfDiamonds: Card = _
   var threeOfHearts: Card = _
+  var kingOfClubs: Card = _
+  var fourOfSpades: Card = _
   var deviousJoker: Joker = _
   var evenSteven: Joker = _
   var handWithAceAndDevious: Hand = _
@@ -18,12 +21,16 @@ class HandTest extends munit.FunSuite {
   var handWithAceAndEvenSteven: Hand = _
   var handWithTwoAndEvenSteven: Hand = _
   var handWithThreeCards: Hand = _
-
+  var emptyHand: Hand = _
+  var fullCardHand: Hand = _
+  var fullJokerHand: Hand = _
 
   override def beforeEach(context: BeforeEach): Unit = {
     aceOfSpades = new Card(Ace, Spade)
     twoOfDiamonds = new Card(Two, Diamond)
     threeOfHearts = new Card(Three, Heart)
+    kingOfClubs = new Card(King, Club)
+    fourOfSpades = new Card(Four, Spade)
     deviousJoker = new DeviousJoker
     evenSteven = new EvenSteven
 
@@ -43,7 +50,7 @@ class HandTest extends munit.FunSuite {
     )
 
     handWithTwoAndEvenSteven = new Hand(
-      ArrayBuffer[Card](aceOfSpades),
+      ArrayBuffer[Card](twoOfDiamonds),
       ArrayBuffer[Joker](evenSteven)
     )
 
@@ -52,6 +59,9 @@ class HandTest extends munit.FunSuite {
       ArrayBuffer[Joker]()
     )
 
+    emptyHand = new Hand(ArrayBuffer[Card](), ArrayBuffer[Joker]())
+    fullCardHand = new Hand(ArrayBuffer.fill(8)(aceOfSpades), ArrayBuffer[Joker]())
+    fullJokerHand = new Hand(ArrayBuffer[Card](), ArrayBuffer.fill(2)(deviousJoker))
   }
 
   test("equals - hands with same cards and jokers should be equal") {
@@ -76,15 +86,40 @@ class HandTest extends munit.FunSuite {
     assertNotEquals(handWithAceAndDevious, handWithTwoAndEvenSteven)
   }
 
+  test("equals - should return false when comparing with null") {
+    assertNotEquals(handWithAceAndDevious, null)
+  }
+
+  test("getCards - should return correct cards collection") {
+    assertEquals(handWithThreeCards.getCards.size, 3)
+    assert(handWithThreeCards.getCards.contains(aceOfSpades))
+  }
+
+  test("getJokers - should return correct jokers collection") {
+    assertEquals(handWithAceAndDevious.getJokers.size, 1)
+    assert(handWithAceAndDevious.getJokers.contains(deviousJoker))
+  }
+
   test("addCard - should add a card to the hand") {
     handWithAceAndDevious.addCard(threeOfHearts)
     assert(handWithAceAndDevious.cards.contains(threeOfHearts))
     assertEquals(handWithAceAndDevious.cards.size, 2)
   }
 
+  test("addCard - should add multiple cards correctly") {
+    emptyHand.addCard(aceOfSpades)
+    emptyHand.addCard(twoOfDiamonds)
+    assertEquals(emptyHand.cards.size, 2)
+  }
+
   test("removeCard - should remove a card at given index") {
     handWithAceAndDevious.removeCard(0)
     assertEquals(handWithAceAndDevious.cards.size, 0)
+  }
+
+  test("removeCard - should maintain order after removal") {
+    handWithThreeCards.removeCard(1)
+    assertEquals(handWithThreeCards.cards, ArrayBuffer(aceOfSpades, threeOfHearts))
   }
 
   test("addJoker - should add a joker to the hand") {
@@ -98,10 +133,26 @@ class HandTest extends munit.FunSuite {
     assertEquals(handWithAceAndDevious.jokers.size, 0)
   }
 
-  test("playCards - should remove and return cards at given indices") {
+  test("playCards - should remove and return cards at given indexes") {
     val played = handWithThreeCards.playCards(ArrayBuffer(0, 2))
     assertEquals(played, ArrayBuffer[Card](aceOfSpades, threeOfHearts))
     assertEquals(handWithThreeCards.cards.size, 1)
     assertEquals(handWithThreeCards.cards.head, twoOfDiamonds)
+  }
+
+  test("playCards - should handle out-of-order indexes") {
+    val played = handWithThreeCards.playCards(ArrayBuffer(2, 0))
+    assertEquals(played, ArrayBuffer[Card](aceOfSpades, threeOfHearts))
+  }
+
+  test("playCards - should work with single index") {
+    val played = handWithThreeCards.playCards(ArrayBuffer(1))
+    assertEquals(played, ArrayBuffer[Card](twoOfDiamonds))
+  }
+
+  test("playCards - should handle empty index list") {
+    val played = handWithThreeCards.playCards(ArrayBuffer())
+    assertEquals(played.size, 0)
+    assertEquals(handWithThreeCards.cards.size, 3)
   }
 }

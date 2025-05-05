@@ -28,11 +28,17 @@ class Hand (val cards: ArrayBuffer[Card], val jokers: ArrayBuffer[Joker]) {
   /** Maximum capacity of jokers allowed in hand. */
   private val maxJokers = 2
 
+  /** Getter for cards */
+  def getCards: ArrayBuffer[Card] = cards
+  
+  /** Getter for jokers */
+  def getJokers: ArrayBuffer[Joker] = jokers
+  
   /** Checks if two hands are equal (same cards and jokers). */
   override def equals(obj: Any): Boolean = {
     if (obj.isInstanceOf[Hand]){
       val h = obj.asInstanceOf[Hand]
-      cards == h.cards && jokers == h.jokers
+      cards == h.getCards && jokers == h.getJokers
     }else{
       false
     }

@@ -15,19 +15,19 @@ import cards.suits.Suit
  */
 class Card(val rank: Rank, val suit: Suit) {
 
-  /** Checks if two cards are equal (same rank and suit). */
-  override def equals(obj: Any): Boolean = {
-    if (obj.isInstanceOf[Card]){
-      val c = obj.asInstanceOf[Card]
-      rank == c.rank && suit == c.suit
-    }else{
-      false
-    }
-  }
-
   /** Getter for rank. */
   def getRank: Rank = rank
 
   /** Getter for suit. */
   def getSuit: Suit = suit
+
+  /** Checks if two cards are equal (same rank and suit). */
+  override def equals(obj: Any): Boolean = {
+    if (obj.isInstanceOf[Card]){
+      val c = obj.asInstanceOf[Card]
+      rank == c.getRank && suit == c.getSuit
+    }else{
+      false
+    }
+  }
 }

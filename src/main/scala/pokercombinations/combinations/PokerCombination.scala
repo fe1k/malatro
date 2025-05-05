@@ -21,6 +21,8 @@ trait PokerCombination {
   /** Base score awarded when the combination is played. */
   val baseScore: Score
 
+  /** Getter for name */
+  def getName: String
   /**
    * Checks whether the given set of cards matches the combination.
    *

@@ -14,7 +14,7 @@ import scala.collection.mutable.ArrayBuffer
  *
  * Concrete subclasses must implement their own logic in `isCombination`.
  */
-abstract class AbstractGroup extends PokerCombination {
+abstract class AbstractGroup extends AbstractPokerCombination {
   def isCombination(cards: ArrayBuffer[Card]): Boolean
 
   /** Counts how many times each rank appears in the given cards.
