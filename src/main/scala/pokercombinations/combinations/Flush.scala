@@ -17,9 +17,10 @@ import scala.collection.mutable.ArrayBuffer
  *
  * @constructor Creates a Flush combination with a base score of 35 Chips and 4 Mult.
  */
-class Flush extends AbstractFlush {
-  val name: String = "Flush"
-  val baseScore: Score = new Score(35, 4)
+class Flush extends AbstractFlush(
+  _name = "Flush",
+  _baseScore = new Score(35, 4)
+) {
 
   /** Determines whether the given cards form a flush.
    *

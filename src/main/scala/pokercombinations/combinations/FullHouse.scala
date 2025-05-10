@@ -15,9 +15,10 @@ import scala.collection.mutable.ArrayBuffer
  *
  * @constructor Creates a Full House combination with a base score of 40 Chips and 4 Mult.
  */
-class FullHouse extends AbstractGroup {
-  val name: String = "Full House"
-  val baseScore: Score = new Score(40, 4)
+class FullHouse extends AbstractGroup(
+  _name = "Full house",
+  _baseScore = new Score(40, 4)
+) {
 
   /** Determines whether the given cards contain a Full House.
    *

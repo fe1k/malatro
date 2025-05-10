@@ -11,8 +11,8 @@ import scala.collection.mutable.ArrayBuffer
  * Provides operations for adding/removing cards and jokers, and playing cards.
  *
  * @constructor Creates a new hand with initial cards and jokers.
- * @param cards  Initial set of cards in the hand.
- * @param jokers Initial set of jokers in the hand.
+ * @param _cards  Initial set of cards in the hand.
+ * @param _jokers Initial set of jokers in the hand.
  *
  * @example Basic usage:
  * {{{
@@ -21,24 +21,31 @@ import scala.collection.mutable.ArrayBuffer
  * val played = hand.playCards(ArrayBuffer(0, 2))
  * }}}
  */
-class Hand (val cards: ArrayBuffer[Card], val jokers: ArrayBuffer[Joker]) {
-  /** Maximum capacity of cards allowed in hand. */
-  private val maxCards = 8
+class Hand (private val _cards: ArrayBuffer[Card],
+            private val _jokers: ArrayBuffer[Joker]) {
 
+  /** Maximum capacity of cards allowed in hand. */
+  private val _maxCards = 8
   /** Maximum capacity of jokers allowed in hand. */
-  private val maxJokers = 2
+  private val _maxJokers = 2
 
   /** Getter for cards */
-  def getCards: ArrayBuffer[Card] = cards
+  def cards: ArrayBuffer[Card] = _cards
   
   /** Getter for jokers */
-  def getJokers: ArrayBuffer[Joker] = jokers
+  def jokers: ArrayBuffer[Joker] =_jokers
+
+  /** Getter for maxCards */
+  def maxCards: Int = _maxCards
+  
+  /** Getter for maxJokers */
+  def maxJokers: Int = _maxJokers
   
   /** Checks if two hands are equal (same cards and jokers). */
   override def equals(obj: Any): Boolean = {
     if (obj.isInstanceOf[Hand]){
-      val h = obj.asInstanceOf[Hand]
-      cards == h.getCards && jokers == h.getJokers
+      val that = obj.asInstanceOf[Hand]
+      this.cards == that.cards && this.jokers == that.jokers
     }else{
       false
     }

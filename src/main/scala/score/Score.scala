@@ -12,24 +12,30 @@ package score
  *            val total = highScore.getResult
  * }}}
  */
-class Score(val chips: Int, val mult: Int) {
+class Score(private var _chips: Int, private var _mult: Int) {
+
+  /** Getter for chips */
+  def chips: Int = _chips
+
+  /** Getter for mult */
+  def mult: Int = _mult
+
+  /** Getter for result (chips * mult) */
+  def result: Int = _chips * _mult
+
+  /** Setter for chips */
+  def chips_=(newChips: Int): Unit = _chips = newChips
+
+  /** Setter for mult */
+  def mult_=(newMult: Int): Unit = _mult = newMult
 
   /** Checks if two scores are equal (same chips and mult) */
   override def equals(obj: Any): Boolean = {
     if (obj.isInstanceOf[Score]){
-      val s = obj.asInstanceOf[Score]
-      chips == s.chips && mult == s.mult
+      val that = obj.asInstanceOf[Score]
+      this.chips == that.chips && this.mult == that.mult
     }else{
       false
     }
   }
-
-  /** Getter for chips */
-  def getChips: Int = chips
-
-  /** Getter for mult */
-  def getMult: Int = mult
-
-  /** Getter for result of score (chips * mult) */
-  def getResult: Int = chips * mult
 }

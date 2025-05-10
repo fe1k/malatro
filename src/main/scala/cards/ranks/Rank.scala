@@ -6,22 +6,21 @@ package cards.ranks
  * and a kind to represent the rank of a playing card.
  */
 trait Rank {
+  /**
+   * Numerical value used for scoring.
+   * @return The numerical value of this rank
+   */
+  def value: Int
 
   /**
-   * Numerical value used for scoring
-   * (e.g. King.value = 10).
+   * Order of rank that defines relative position between ranks.
+   * @return The ordering value of this rank
    */
-  val value: Int
+  def order: Int
 
   /**
-   * Order of rank that defines relative position between ranks
-   * (e.g. King.order = 13).
+   * Kind of rank that categorizes it.
+   * @return The category of this rank
    */
-  val order: Int
-
-  /**
-   * Kind of rank that categorizes it
-   * (e.g. King.kind = "Face").
-   */
-  val kind: String
+  def kind: String
 }

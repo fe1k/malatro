@@ -45,22 +45,22 @@ class GreedyJokerTest extends munit.FunSuite {
   test("applyEffect - High Card of diamond should add 3 to multiplier") {
     initialScore = Score(5, 1)
     result = joker.applyEffect(highCardDiamond, initialScore)
-    assertEquals(result.getMult, 4)
-    assertEquals(result.getChips, 5)
+    assertEquals(result.mult, 4)
+    assertEquals(result.chips, 5)
   }
 
   test("applyEffect - Pair of diamonds should add 6 to multiplier") {
     initialScore = Score(10, 2)
     result = joker.applyEffect(pairOfDiamonds, initialScore)
-    assertEquals(result.getMult, 8)
-    assertEquals(result.getChips, 10)
+    assertEquals(result.mult, 8)
+    assertEquals(result.chips, 10)
   }
 
   test("applyEffect - Flush of diamonds should add 15 to multiplier") {
     initialScore = Score(35, 4)
     result = joker.applyEffect(flushWithDiamonds, initialScore)
-    assertEquals(result.getMult, 19)
-    assertEquals(result.getChips, 35)
+    assertEquals(result.mult, 19)
+    assertEquals(result.chips, 35)
   }
 
   test("applyEffect - Played hand without diamonds should not modify score") {

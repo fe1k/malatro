@@ -1,16 +1,13 @@
 package cards.ranks
 
 /** Represents the Ace rank with dual order support.
- * 
- * @note `order=1` by default, but has `secondaryOrder=14` for high straights.
+ ** @note `order=1` by default, but has `secondaryOrder=14` for high straights.
  */
-object Ace extends Rank{
-  val value: Int = 11
-  val order: Int = 1
-  val kind: String = "Uneven"
-
-  /**
-   * Secondary order for high straights (10-J-Q-K-A)
-   */
-  val secondaryOrder: Int = 14
+object Ace extends AbstractRank(
+  _value = 11,
+  _order = 1,
+  _kind = "Uneven"
+) {
+  private val _secondaryOrder: Int = 14
+  def secondaryOrder: Int = _secondaryOrder
 }

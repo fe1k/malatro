@@ -1,8 +1,8 @@
 package cards.ranks
 
 /** Represents the King rank */
-object King extends Rank{
-  val value: Int = 10
-  val order: Int = 13
-  val kind: String = "Face"
-}
+object King extends AbstractRank(
+  _value = 10,
+  _order = 13,
+  _kind = "Face"
+)

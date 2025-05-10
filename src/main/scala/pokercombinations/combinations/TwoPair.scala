@@ -15,9 +15,10 @@ import scala.collection.mutable.ArrayBuffer
  *
  * @constructor Creates a Two Pair combination with a base score of 20 Chips and 2 Mult.
  */
-class TwoPair extends AbstractGroup {
-  val name: String = "Two Pair"
-  val baseScore: Score = new Score(20, 2)
+class TwoPair extends AbstractGroup(
+  _name = "Two pair",
+  _baseScore = new Score(20, 2)
+) {
 
   /** Determines whether the given cards contain at least two distinct pairs.
    *

@@ -11,18 +11,12 @@ import scala.collection.mutable.ArrayBuffer
  * and logic to determine if a given set of cards matches the combination.
  */
 trait PokerCombination {
+  /** Gets the name of this poker combination */
+  def name: String
 
-  /**
-   * Name of the poker combination
-   * (e.g. "Full House", "Straight").
-   */
-  val name: String
+  /** Gets the base score for this combination */
+  def baseScore: Score
 
-  /** Base score awarded when the combination is played. */
-  val baseScore: Score
-
-  /** Getter for name */
-  def getName: String
   /**
    * Checks whether the given set of cards matches the combination.
    *

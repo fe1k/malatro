@@ -15,9 +15,10 @@ import scala.collection.mutable.ArrayBuffer
  *
  * @constructor Creates a Four of a Kind combination with a base score of 60 Chips and 7 Mult.
  */
-class FourOfAKind extends AbstractGroup {
-  val name: String = "Four of a Kind"
-  val baseScore: Score = new Score(60, 7)
+class FourOfAKind extends AbstractGroup(
+  _name = "Four of a kind",
+  _baseScore = new Score(60, 7)
+) {
 
   /** Determines whether the given cards contain four cards of the same rank.
    *

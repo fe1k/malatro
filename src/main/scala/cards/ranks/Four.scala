@@ -1,8 +1,8 @@
 package cards.ranks
 
 /** Represents the Four rank */
-object Four extends Rank{
-  val value: Int = 4
-  val order: Int = 4
-  val kind: String = "Even"
-}
+object Four extends AbstractRank(
+  _value = 4,
+  _order = 4,
+  _kind = "Even"
+)

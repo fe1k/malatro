@@ -2,6 +2,7 @@ package pokercombinations.combinations
 
 import cards.Card
 import cards.ranks.Rank
+import score.Score
 
 import scala.collection.mutable
 import scala.collection.mutable.ArrayBuffer
@@ -13,8 +14,16 @@ import scala.collection.mutable.ArrayBuffer
  * based on repeated ranks (e.g. Pair, Three of a Kind, Full House).
  *
  * Concrete subclasses must implement their own logic in `isCombination`.
+ * 
+ * @constructor Creates a new Group combination detector
+ * @param _name The name of this combination
+ * @param _baseScore The base score for this combination
  */
-abstract class AbstractGroup extends AbstractPokerCombination {
+abstract class AbstractGroup(
+                              _name: String,
+                              _baseScore: Score
+                            ) extends AbstractPokerCombination(_name, _baseScore) {
+  
   def isCombination(cards: ArrayBuffer[Card]): Boolean
 
   /** Counts how many times each rank appears in the given cards.
@@ -26,10 +35,10 @@ abstract class AbstractGroup extends AbstractPokerCombination {
     val rankCounts: mutable.Map[Rank, Int] = mutable.Map.empty
 
     for (card <- cards){
-      if(rankCounts.contains(card.getRank)) {
-        rankCounts(card.getRank) += 1
+      if(rankCounts.contains(card.rank)) {
+        rankCounts(card.rank) += 1
       } else {
-        rankCounts(card.getRank) = 1
+        rankCounts(card.rank) = 1
       }
     }
 

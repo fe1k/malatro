@@ -54,29 +54,29 @@ class EvenStevenTest extends munit.FunSuite {
   test("applyEffect - High Card (10) should add 4 to multiplier") {
     initialScore = Score(5, 1)
     result = joker.applyEffect(highCardTen, initialScore)
-    assertEquals(result.getMult, 5)
-    assertEquals(result.getChips, 5)
+    assertEquals(result.mult, 5)
+    assertEquals(result.chips, 5)
   }
 
   test("applyEffect - Pair (2,2) should add 8 to multiplier") {
     initialScore = Score(10, 2)
     result = joker.applyEffect(pairOfTwos, initialScore)
-    assertEquals(result.getMult, 10)
-    assertEquals(result.getChips, 10)
+    assertEquals(result.mult, 10)
+    assertEquals(result.chips, 10)
   }
 
   test("applyEffect - Full House (8,8,8,3,3) should add 12 to multiplier") {
     initialScore = Score(40, 4)
     result = joker.applyEffect(fullHouseEightsOverThrees, initialScore)
-    assertEquals(result.getMult, 20) 
-    assertEquals(result.getChips, 40)
+    assertEquals(result.mult, 20) 
+    assertEquals(result.chips, 40)
   }
 
   test("applyEffect - Straight (A,2,3,4,5) should add 8 to multiplier") {
     initialScore =  Score(30, 4)
     result = joker.applyEffect(straightAceToFive, initialScore)
-    assertEquals(result.getMult, 12) 
-    assertEquals(result.getChips, 30)
+    assertEquals(result.mult, 12) 
+    assertEquals(result.chips, 30)
   }
 
   test("applyEffect - Played hand without even cards should not add multiplier") {

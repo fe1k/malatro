@@ -48,12 +48,12 @@ class CardTest extends FunSuite {
   }
 
   test("getRank - should return the correct rank as Rank type") {
-    assertEquals(aceOfClubs.getRank, Ace)
-    assertEquals(kingOfHearts.getRank, King)
+    assertEquals(aceOfClubs.rank, Ace)
+    assertEquals(kingOfHearts.rank, King)
   }
 
   test("getSuit - should return the correct suit as Suit type") {
-    assertEquals(aceOfClubs.getSuit, Club)
-    assertEquals(queenOfDiamonds.getSuit, Diamond)
+    assertEquals(aceOfClubs.suit, Club)
+    assertEquals(queenOfDiamonds.suit, Diamond)
   }
 }

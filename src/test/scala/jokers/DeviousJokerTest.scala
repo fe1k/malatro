@@ -34,8 +34,8 @@ class DeviousJokerTest extends munit.FunSuite {
   test("applyEffect - should add 100 chips when played cards form straight") {
     initialScore = Score(30, 4)
     result = joker.applyEffect(straightCards, initialScore)
-    assertEquals(result.getChips, 130)
-    assertEquals(result.getMult, 4)
+    assertEquals(result.chips, 130)
+    assertEquals(result.mult, 4)
   }
 
   test("applyEffect - should not modify score when played cards do not form straight") {

@@ -34,7 +34,7 @@ class JokerTest extends FunSuite {
   }
   
   test("getDescription - should return the correct description string") {
-    assertEquals(deviousJoker.getDescription,
+    assertEquals(deviousJoker.description,
       "+100 Chips if played hand contains a Straight")
   }
 }

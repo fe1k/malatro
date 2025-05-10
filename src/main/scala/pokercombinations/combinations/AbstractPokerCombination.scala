@@ -1,32 +1,35 @@
 package pokercombinations.combinations
 
-/** Abstract base class for poker hand combinations with common equality implementation.
+import score.Score
+
+/** Abstract base class for poker hand combinations.
  *
  * Provides default implementations for combination name handling and equality comparison.
- * All concrete poker combinations should extend this class to maintain consistent
- * equality behavior based on combination names.
  *
- * Two combinations are considered equal if they have the same name, regardless of
- * other attributes like scoring values.
+ * @constructor Creates a new poker combination with specified name and base score
+ * @param _name The name of this poker combination (e.g., "Flush", "Straight")
+ * @param _baseScore The base score awarded when this combination is played
  *
- * @example Checking combination equality:
- * {{{
- * val flush1 = new Flush
- * val flush2 = new Flush
- * flush1 == flush2  // true (same combination name)
- * }}}
  */
-abstract class AbstractPokerCombination extends PokerCombination {
-  val name: String
+abstract class AbstractPokerCombination(
+                                         private val _name: String,
+                                         private var _baseScore: Score
+                                       ) extends PokerCombination {
 
   /** Getter for name */
-  def getName: String = name
+  def name: String = _name
+1
+  /** Getter for baseScore */
+  def baseScore: Score = _baseScore
+  
+  /** Setter for baseScore */
+  def baseScore_=(newBaseScore: Score): Unit = _baseScore = newBaseScore
 
   /** Checks if two combinations are equal (same name) */
   override def equals(obj: Any): Boolean = {
     if (obj.isInstanceOf[PokerCombination]) {
-      val p = obj.asInstanceOf[PokerCombination]
-      name == p.getName
+      val that = obj.asInstanceOf[PokerCombination]
+      this.name == that.name
     }else{
       false
     }

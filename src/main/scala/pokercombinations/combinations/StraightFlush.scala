@@ -15,9 +15,10 @@ import scala.collection.mutable.ArrayBuffer
  *
  * @constructor Creates a Straight Flush combination with a base score of 100 Chips and 8 Mult.
  */
-class StraightFlush extends AbstractPokerCombination {
-  val name: String = "Straight Flush"
-  val baseScore: Score = new Score(100, 8)
+class StraightFlush extends AbstractPokerCombination(
+  _name = "Straight flush",
+  _baseScore = new Score(100, 8)
+) {
 
   /** Internal Straight validator used for combination checking */
   private val straight = new Straight

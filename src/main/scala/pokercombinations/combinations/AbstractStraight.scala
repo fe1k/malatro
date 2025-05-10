@@ -2,6 +2,7 @@ package pokercombinations.combinations
 
 import cards.Card
 import cards.ranks.Ace
+import score.Score
 
 import scala.collection.mutable.ArrayBuffer
 
@@ -13,8 +14,15 @@ import scala.collection.mutable.ArrayBuffer
  * `Ace.secondaryOrder` to support both cases.
  *
  * Concrete subclasses must implement their own logic in `isCombination`.
+ * 
+ * @constructor Creates a new Straight combination detector
+ * @param _name The name of this combination
+ * @param _baseScore The base score for this combination
  */
-abstract class AbstractStraight extends AbstractPokerCombination {
+abstract class AbstractStraight(
+                              _name: String,
+                              _baseScore: Score
+                            ) extends AbstractPokerCombination(_name, _baseScore) {
 
   /** Determines whether the given set of cards contains a straight.
    *
@@ -25,7 +33,7 @@ abstract class AbstractStraight extends AbstractPokerCombination {
     val orders: ArrayBuffer[Int] = ArrayBuffer[Int]()
 
     for (card <- cards) {
-      val rank = card.getRank
+      val rank = card.rank
       orders += rank.order
       if (rank == Ace) {
         orders += Ace.secondaryOrder

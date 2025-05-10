@@ -16,9 +16,10 @@ import scala.collection.mutable.ArrayBuffer
  *
  * @constructor Creates a Straight combination with a base score of 30 Chips and 4 Mult.
  */
-class Straight extends AbstractStraight {
-  val name: String = "Straight"
-  val baseScore: Score = new Score(30, 4)
+class Straight extends AbstractStraight(
+  _name = "Straight",
+  _baseScore = new Score(30, 4)
+) {
 
   /** Determines whether the given cards form a straight.
    *

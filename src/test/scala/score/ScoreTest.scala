@@ -47,22 +47,22 @@ class ScoreTest extends FunSuite {
   }
 
   test("getChips - should return the correct chip amount as Int type") {
-    assertEquals(score.getChips, 127)
+    assertEquals(score.chips, 127)
   }
 
   test("getMult - should return the correct mult amount as Int type") {
-    assertEquals(score.getMult, 10)
+    assertEquals(score.mult, 10)
   }
 
   test("getResult - should return the result of chips*mult as Int type") {
-    assertEquals(score.getResult, 1270)
+    assertEquals(score.result, 1270)
   }
 
   test("getResult - should handle multiplication by 1 correctly") {
-    assertEquals(unitMultScore.getResult, 50)
+    assertEquals(unitMultScore.result, 50)
   }
 
   test("getResult - should handle zero chips correctly") {
-    assertEquals(zeroChipsScore.getResult, 0)
+    assertEquals(zeroChipsScore.result, 0)
   }
 }

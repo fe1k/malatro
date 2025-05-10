@@ -11,17 +11,14 @@ import scala.collection.mutable.ArrayBuffer
  * the joker's ability.
  */
 trait Joker {
-  /** String that contains the description of the joker's ability */
-  val description: String
-
-  /** Getter for description */
-  def getDescription: String
+  /** Gets the description of the joker's ability */
+  def description: String
 
   /** Applies joker's effect.
-   *
-   * @param score The score before triggering the joker's effect.
-   *
-   * @return A new Score, after triggering the joker's effect.
+   * @param playedCards Cards that were played in this hand
+   * @param score The score before triggering the joker's effect
+   * @return A new Score after applying the joker's effect
    */
   def applyEffect(playedCards: ArrayBuffer[Card], score: Score): Score
 }
+

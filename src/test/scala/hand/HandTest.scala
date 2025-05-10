@@ -91,13 +91,13 @@ class HandTest extends FunSuite {
   }
 
   test("getCards - should return correct cards collection") {
-    assertEquals(handWithThreeCards.getCards.size, 3)
-    assert(handWithThreeCards.getCards.contains(aceOfSpades))
+    assertEquals(handWithThreeCards.cards.size, 3)
+    assert(handWithThreeCards.cards.contains(aceOfSpades))
   }
 
   test("getJokers - should return correct jokers collection") {
-    assertEquals(handWithAceAndDevious.getJokers.size, 1)
-    assert(handWithAceAndDevious.getJokers.contains(deviousJoker))
+    assertEquals(handWithAceAndDevious.jokers.size, 1)
+    assert(handWithAceAndDevious.jokers.contains(deviousJoker))
   }
 
   test("addCard - should add a card to the hand") {

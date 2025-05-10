@@ -14,9 +14,10 @@ import scala.collection.mutable.ArrayBuffer
  *
  * @constructor Creates a High Card combination with a base score of 5 Chips and 1 Mult.
  */
-class HighCard extends AbstractPokerCombination {
-  val name: String = "High Card"
-  val baseScore: Score = new Score(5, 1)
+class HighCard extends AbstractPokerCombination(
+  _name = "High card",
+  _baseScore = new Score(5, 1)
+) {
 
   /** Always returns true as this serves as the default combination.
    *

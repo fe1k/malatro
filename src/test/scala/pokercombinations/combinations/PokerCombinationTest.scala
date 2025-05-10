@@ -33,6 +33,6 @@ class PokerCombinationTest extends FunSuite {
   }
 
   test("getName - should return correct combination name") {
-    assertEquals(combination.getName, "Flush")
+    assertEquals(combination.name, "Flush")
   }
 }

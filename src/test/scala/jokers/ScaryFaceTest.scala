@@ -52,29 +52,29 @@ class ScaryFaceTest extends munit.FunSuite {
   test("applyEffect - High Card (J) should add 30 chips") {
     initialScore = Score(5, 1)
     result = joker.applyEffect(highCardJack, initialScore)
-    assertEquals(result.getChips, 35)  // 5 + 30
-    assertEquals(result.getMult, 1)
+    assertEquals(result.chips, 35)  // 5 + 30
+    assertEquals(result.mult, 1)
   }
 
   test("applyEffect - Pair (Q,Q) should add 60 chips") {
     initialScore = Score(10, 2)
     result = joker.applyEffect(pairOfQueens, initialScore)
-    assertEquals(result.getChips, 70)  //
-    assertEquals(result.getMult, 2)
+    assertEquals(result.chips, 70)  //
+    assertEquals(result.mult, 2)
   }
 
   test("applyEffect - Three of a Kind (K,K,K) should add 90 chips") {
     initialScore = Score(30, 3)
     result = joker.applyEffect(threeKings, initialScore)
-    assertEquals(result.getChips, 120)
-    assertEquals(result.getMult, 3)
+    assertEquals(result.chips, 120)
+    assertEquals(result.mult, 3)
   }
 
   test("applyEffect - Full House (J,J,J,2,2) should add 90 chips") {
     initialScore = Score(40, 4)
     result = joker.applyEffect(fullHouseJacksOverTwos, initialScore)
-    assertEquals(result.getChips, 130)
-    assertEquals(result.getMult, 4)
+    assertEquals(result.chips, 130)
+    assertEquals(result.mult, 4)
   }
 
   test("applyEffect - Played hand without face cards should not modify score") {
