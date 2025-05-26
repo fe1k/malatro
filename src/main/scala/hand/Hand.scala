@@ -1,6 +1,7 @@
 package hand
 
 import cards.Card
+import hand.exceptions._
 import jokers.Joker
 
 import scala.collection.mutable
@@ -28,18 +29,37 @@ class Hand (private val _cards: ArrayBuffer[Card],
   private val _maxCards = 8
   /** Maximum capacity of jokers allowed in hand. */
   private val _maxJokers = 2
+  /** Maximum amount of plays that can be done. */
+  private val _maxPlays = 3
+  /** Maximum amount of discards that can be done. */
+  private val _maxDiscards = 3
+
+  /** Counts the amount of plays that have been done. */
+  private var _playCount = 0
+  /** Counts the amount of discards that have been done. */
+  private var _discardCount = 0
 
   /** Getter for cards */
   def cards: ArrayBuffer[Card] = _cards
-  
   /** Getter for jokers */
   def jokers: ArrayBuffer[Joker] =_jokers
-
   /** Getter for maxCards */
   def maxCards: Int = _maxCards
-  
   /** Getter for maxJokers */
   def maxJokers: Int = _maxJokers
+  /** Getter for maxPlays */
+  def maxPlays: Int = _maxPlays
+  /** Getter for maxDiscards */
+  def maxDiscards: Int = _maxDiscards
+  /** Getter for playCount */
+  def playCount: Int = _playCount
+  /** Getter for discardCount */
+  def discardCount: Int = _discardCount
+
+  /** Setter for playCount */
+  def playCount_=(newPlayCount: Int): Unit = _playCount = newPlayCount
+  /** Setter for discardCount */
+  def discardCount_=(newDiscardCount: Int): Unit = _discardCount = newDiscardCount
   
   /** Checks if two hands are equal (same cards and jokers). */
   override def equals(obj: Any): Boolean = {
@@ -56,6 +76,7 @@ class Hand (private val _cards: ArrayBuffer[Card],
    * @param card The card to be added
    */
   def addCard(card: Card): Unit = {
+    if (cards.size >= maxCards) throw new MaxCardsExceededException
     cards += card
   }
 
@@ -63,7 +84,8 @@ class Hand (private val _cards: ArrayBuffer[Card],
    *
    * @param index Position of the card to be removed
    */
-  def removeCard(index: Int): Unit = {
+  def removeCard(index: Int): Card = {
+    if (index < 0 || index >= cards.size) throw new InvalidCardIndexException
     cards.remove(index)
   }
 
@@ -72,6 +94,7 @@ class Hand (private val _cards: ArrayBuffer[Card],
    * @param joker The joker to be added.
    */
   def addJoker(joker: Joker): Unit = {
+    if (jokers.size >= maxJokers) throw new MaxJokersExceededException
     jokers += joker
   }
 
@@ -80,22 +103,56 @@ class Hand (private val _cards: ArrayBuffer[Card],
    * @param index The index of the joker to be removed.
    */
   def removeJoker(index: Int): Unit = {
+    if (index < 0 || index >= jokers.size) throw new InvalidJokerIndexException
     jokers.remove(index)
   }
 
-  /** Plays (removes and returns) the cards at the specified indices from the hand.
+  /** Extracts (removes from hand and returns) the cards at the specified indexes from
+   * hand.
    *
-   * @param indexes The indexes of the cards to play.
-   * @return An ArrayBuffer containing the played cards, in the order specified.
+   * @param indexes The indexes of the cards to extract.
+   * @return An ArrayBuffer containing the extracted cards
    */
-  def playCards(indexes: ArrayBuffer[Int]): ArrayBuffer[Card] = {
+  private def extractCards(indexes: ArrayBuffer[Int]): ArrayBuffer[Card] = {
+    if (!indexes.forall(i => i >= 0 && i < cards.size)) throw new InvalidIndexesException
+
     val sortedIndexes = indexes.sorted.reverse
-    val played = ArrayBuffer[Card]()
+    val extraction = ArrayBuffer[Card]()
 
     for (i <- sortedIndexes) {
-      played.prepend(cards.remove(i))
+      extraction.prepend(removeCard(i))
     }
 
+    extraction
+  }
+
+  /** Plays the cards at the specified indexes.
+   *
+   * @param indexes The indexes of the cards to play.
+   * @return An ArrayBuffer containing the played cards.
+   */
+  def playCards(indexes: ArrayBuffer[Int]): ArrayBuffer[Card] = {
+    if (playCount >= maxPlays) throw new MaxPlayCountExceededException
+    if (indexes.size < 1) throw new TooFewCardsPlayedException
+    if (indexes.size > 5) throw new TooManyCardsPlayedException
+
+    val played = extractCards(indexes)
+    playCount += 1
     played
+  }
+
+  /** Discards the cards at the specified indexes.
+   *
+   * @param indexes The indexes of the cards to discard
+   * @return An ArrayBuffer containing the played cards.
+   */
+  def discardCards(indexes: ArrayBuffer[Int]): ArrayBuffer[Card] = {
+    if (discardCount >= maxDiscards) throw new MaxDiscardCountExceededException
+    if (indexes.size < 1) throw new TooFewCardsDiscardedException
+    if (indexes.size > 5) throw new TooManyCardsDiscardedException
+
+    val discarded = extractCards(indexes)
+    discardCount += 1
+    discarded
   }
 }
