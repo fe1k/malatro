@@ -11,9 +11,14 @@ Its main purpose is to serve as an educational tool, teaching foundational progr
 
 ## For Students
 
-### About EP3
+### About EP4
 
-Not much to say. I added what was required. The only thing is that I did not add a setter for hand, considering that we have enough methods to add a set of cards to the hand.
+#### Exceptions
+Exceptions were not much trouble, I added them to the cases that were required. Though I didn't add any source of handling for them as I think that, for these kinds of exceptions, the program should just stop running.
+
+#### applyScore
+
+I didn't really understand what was required. It was really confusing, because we needed a way to apply scores according to certain cards, but the method does not receive any kind of card or card list! Because of this I was a bit confused about what to do, but I decided to implement an applyScore methods to the classes that needed it using pattern matching. I have no idea about where the project is going with the way they are asking for this method (I had a completely different way of calculating scores planned out for the future), but for now I implemented it as I said to achieve the requirements of the EP4 D:
 
 <div style="text-align:center;">
     <img src="https://i.creativecommons.org/l/by/4.0/88x31.png" alt="Creative Commons License">
