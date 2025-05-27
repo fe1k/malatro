@@ -1,6 +1,7 @@
 package jokers
 
 import cards.Card
+import cards.suits.Suit
 import score.Score
 
 import scala.collection.mutable.ArrayBuffer
@@ -16,6 +17,13 @@ import scala.collection.mutable.ArrayBuffer
 class GreedyJoker 
   extends AbstractJoker("Played cards with Diamond suit give +3 Mult when scored") {
 
+  override def applyEffectToSuit(suit: Suit, score: Score): Score = {
+    if (suit.name == "Diamond") {
+      Score(score.chips, score.mult + 4)
+    } else{
+      score
+    }
+  }
   /** Applies the effect of GreedyJoker.
    *
    * A future implementation must analyze `playedCards` for diamond-suited cards and

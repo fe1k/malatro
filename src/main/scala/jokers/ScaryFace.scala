@@ -16,6 +16,13 @@ import scala.collection.mutable.ArrayBuffer
 class ScaryFace
   extends AbstractJoker("Played face cards give +30 Chips when scored") {
 
+  override def applyEffectToType(kind: String, score: Score): Score = {
+    if (kind == "Face") {
+      Score(score.chips + 30, score.mult)
+    } else{
+      score
+    }
+  }
   /** Applies the effect of ScaryFace.
    *
    * A future implementation must analyze `playedCards` for face cards and 

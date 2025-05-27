@@ -1,6 +1,7 @@
 package jokers
 
 import cards.Card
+import pokercombinations.combinations.PokerCombination
 import score.Score
 
 import scala.collection.mutable.ArrayBuffer
@@ -16,6 +17,13 @@ import scala.collection.mutable.ArrayBuffer
 class DeviousJoker 
   extends AbstractJoker("+100 Chips if played hand contains a Straight") {
 
+  override def applyEffectToCombination(combination: PokerCombination, score: Score): Score = 
+    if (combination.name == "Straight" || combination.name == "Straight Flush") {
+      Score(score.chips + 100, score.mult)
+    } else{
+      score
+    }
+  
   /** Applies the effect of DeviousJoker.
    *
    * A future implementation must analyze `playedCards` for a straight 

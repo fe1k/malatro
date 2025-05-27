@@ -1,6 +1,9 @@
   package jokers
 
   import cards.Card
+  import cards.ranks.Rank
+  import cards.suits.Suit
+  import pokercombinations.combinations.PokerCombination
   import score.Score
 
   import scala.collection.mutable.ArrayBuffer
@@ -25,5 +28,9 @@
       }
     }
 
-    def applyEffect(playedCards: ArrayBuffer[Card], score: Score): Score
+    def applyEffectToSuit(suit: Suit, score: Score): Score = score
+    
+    def applyEffectToType(kind: String, score: Score): Score = score
+    
+    def applyEffectToCombination(combination: PokerCombination, score: Score): Score = score
   }

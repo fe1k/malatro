@@ -1,6 +1,7 @@
 package jokers
 
 import cards.Card
+import cards.ranks.Rank
 import score.Score
 
 import scala.collection.mutable.ArrayBuffer
@@ -16,6 +17,14 @@ import scala.collection.mutable.ArrayBuffer
 class EvenSteven 
   extends AbstractJoker("Played cards with even rank give +4 Mult when scored (10, 8, 6, 4, 2)") {
 
+  override def applyEffectToType(kind: String, score: Score): Score = {
+    if (kind == "Even") {
+      Score(score.chips, score.mult + 4)
+    } else{
+      score
+    }
+  }
+  
   /** Applies the effect of EvenSteven.
    *
    * A future implementation must analyze `playedCards` for even-ranked cards and 
