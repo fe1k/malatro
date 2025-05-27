@@ -1,5 +1,8 @@
 package cards.ranks
 
+import jokers.Joker
+import score.Score
+
 /** Base trait for card ranks (Ace, King, Two, etc.).
  *
  * Any implementation of this trait must provide a value, an order
@@ -23,4 +26,6 @@ trait Rank {
    * @return The category of this rank
    */
   def kind: String
+
+  def applyEffect(score: Score, j: Joker): Score
 }

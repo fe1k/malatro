@@ -1,5 +1,6 @@
 package pokercombinations.combinations
 
+import jokers.Joker
 import score.Score
 
 /** Abstract base class for poker hand combinations.
@@ -24,6 +25,8 @@ abstract class AbstractPokerCombination(
   
   /** Setter for baseScore */
   def baseScore_=(newBaseScore: Score): Unit = _baseScore = newBaseScore
+
+  def applyEffect(score: Score, j: Joker): Score = j.applyEffectToCombination(this, score)
 
   /** Checks if two combinations are equal (same name) */
   override def equals(obj: Any): Boolean = {

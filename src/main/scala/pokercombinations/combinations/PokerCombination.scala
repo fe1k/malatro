@@ -1,6 +1,7 @@
 package pokercombinations.combinations
 
 import cards.Card
+import jokers.Joker
 import score.Score
 
 import scala.collection.mutable.ArrayBuffer
@@ -24,4 +25,6 @@ trait PokerCombination {
    * @return True if the cards form this combination, false otherwise.
    */
   def isCombination(cards: ArrayBuffer[Card]): Boolean
+
+  def applyEffect(score: Score, j: Joker): Score
 }

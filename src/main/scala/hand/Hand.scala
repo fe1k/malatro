@@ -156,8 +156,4 @@ class Hand (private val _cards: ArrayBuffer[Card],
     discardCount += 1
     discarded
   }
-
-
-  def applyScore(score: Score, j: Joker): Score = {
-    score
 }

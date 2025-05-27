@@ -23,14 +23,4 @@ class ScaryFace
       score
     }
   }
-  /** Applies the effect of ScaryFace.
-   *
-   * A future implementation must analyze `playedCards` for face cards and 
-   *  add chips based on their presence.
-   *
-   * @param playedCards The cards played in the current turn.
-   * @param score The score before applying the joker effect.
-   * @return A new score after applying the effect (currently unchanged).
-   */
-  def applyEffect(playedCards: ArrayBuffer[Card], score: Score): Score = Score(0, 0)
 }

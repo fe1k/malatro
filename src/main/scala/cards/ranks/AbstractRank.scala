@@ -1,5 +1,8 @@
 package cards.ranks
 
+import jokers.Joker
+import score.Score
+
 /** Abstract base class for ranks with common getter implementation. */
 abstract class AbstractRank(
                              private val _value: Int,
@@ -9,4 +12,6 @@ abstract class AbstractRank(
   def value: Int = _value
   def order: Int = _order
   def kind: String = _kind
+
+  def applyEffect(score: Score, j: Joker): Score = j.applyEffectToType(this.kind, score)
 }
