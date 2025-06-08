@@ -22,6 +22,15 @@ trait Rank {
   def order: Int
 
   /**
+   * Secondary of rank that defines relative position between ranks.
+   * All ranks have None as secondaryOrder except Ace that has 14
+   * for high-straights.
+   *
+   * @return The secondary ordering value of this rank
+   */
+  def secondaryOrder: Option[Int]
+
+  /**
    * Kind of rank that categorizes it.
    * @return The category of this rank
    */

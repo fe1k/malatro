@@ -26,11 +26,11 @@ class HandTest extends FunSuite {
   var fullJokerHand: Hand = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    aceOfSpades = new Card(Ace, Spade)
-    twoOfDiamonds = new Card(Two, Diamond)
-    threeOfHearts = new Card(Three, Heart)
-    kingOfClubs = new Card(King, Club)
-    fourOfSpades = new Card(Four, Spade)
+    aceOfSpades = new Card(new Ace, new Spade)
+    twoOfDiamonds = new Card(new Two, new Diamond)
+    threeOfHearts = new Card(new Three, new Heart)
+    kingOfClubs = new Card(new King, new Club)
+    fourOfSpades = new Card(new Four, new Spade)
     deviousJoker = new DeviousJoker
     evenSteven = new EvenSteven
 

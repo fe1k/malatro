@@ -1,6 +1,7 @@
 package pokercombinations.combinations
 
 import cards.Card
+import jokers.Joker
 import score.Score
 
 import scala.collection.mutable.ArrayBuffer
@@ -34,4 +35,6 @@ class StraightFlush extends AbstractPokerCombination(
   def isCombination(cards: ArrayBuffer[Card]): Boolean = {
     straight.isStraight(cards) && flush.isFlush(cards)
   }
+  
+  def applyEffect(score: Score, j: Joker): Score = j.applyEffectToCombination(this, score)
 }

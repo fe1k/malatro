@@ -1,6 +1,7 @@
 package pokercombinations.combinations
 
 import cards.Card
+import jokers.Joker
 import score.Score
 
 import scala.collection.mutable.ArrayBuffer
@@ -29,4 +30,6 @@ class Straight extends AbstractStraight(
   def isCombination(cards: ArrayBuffer[Card]): Boolean = {
     isStraight(cards)
   }
+
+  def applyEffect(score: Score, j: Joker): Score = j.applyEffectToCombination(this, score)
 }

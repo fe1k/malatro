@@ -1,8 +1,13 @@
 package cards.ranks
 
+import jokers.Joker
+import score.Score
+
 /** Represents the Three rank */
-object Three extends AbstractRank(
+class Three extends AbstractRank(
   _value = 3,
   _order = 3,
   _kind = "Uneven"
-)
+) {
+  def applyEffect(score: Score, j: Joker): Score = j.applyEffectToRank(this, score)
+}

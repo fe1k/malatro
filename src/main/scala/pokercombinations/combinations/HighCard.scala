@@ -1,6 +1,7 @@
 package pokercombinations.combinations
 
 import cards.Card
+import jokers.Joker
 import score.Score
 
 import scala.collection.mutable.ArrayBuffer
@@ -27,4 +28,6 @@ class HighCard extends AbstractPokerCombination(
   def isCombination(cards: ArrayBuffer[Card]): Boolean = {
     true
   }
+
+  def applyEffect(score: Score, j: Joker): Score = j.applyEffectToCombination(this, score)
 }

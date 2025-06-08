@@ -16,43 +16,43 @@ class StraightFlushTest extends munit.FunSuite {
 
   override def beforeEach(context: BeforeEach): Unit = {
     royalFlush = ArrayBuffer(
-      new Card(Ten, Heart),
-      new Card(Jack, Heart),
-      new Card(Queen, Heart),
-      new Card(King, Heart),
-      new Card(Ace, Heart)
+      new Card(new Ten, new Heart),
+      new Card(new Jack, new Heart),
+      new Card(new Queen, new Heart),
+      new Card(new King, new Heart),
+      new Card(new Ace, new Heart)
     )
 
     straightFlush = ArrayBuffer(
-      new Card(Five, Diamond),
-      new Card(Six, Diamond),
-      new Card(Seven, Diamond),
-      new Card(Eight, Diamond),
-      new Card(Nine, Diamond)
+      new Card(new Five, new Diamond),
+      new Card(new Six, new Diamond),
+      new Card(new Seven, new Diamond),
+      new Card(new Eight, new Diamond),
+      new Card(new Nine, new Diamond)
     )
 
     lowStraightFlush = ArrayBuffer(
-      new Card(Ace, Spade),
-      new Card(Two, Spade),
-      new Card(Three, Spade),
-      new Card(Four, Spade),
-      new Card(Five, Spade)
+      new Card(new Ace, new Spade),
+      new Card(new Two, new Spade),
+      new Card(new Three, new Spade),
+      new Card(new Four, new Spade),
+      new Card(new Five, new Spade)
     )
 
     straightNonFlush = ArrayBuffer(
-      new Card(Six, Club),
-      new Card(Seven, Heart),
-      new Card(Eight, Spade),
-      new Card(Nine, Diamond),
-      new Card(Ten, Heart)
+      new Card(new Six, new Club),
+      new Card(new Seven, new Heart),
+      new Card(new Eight, new Spade),
+      new Card(new Nine, new Diamond),
+      new Card(new Ten, new Heart)
     )
 
     flushNonStraight = ArrayBuffer(
-      new Card(Five, Diamond),
-      new Card(Seven, Diamond),
-      new Card(Nine, Diamond),
-      new Card(Jack, Diamond),
-      new Card(King, Diamond)
+      new Card(new Five, new Diamond),
+      new Card(new Seven, new Diamond),
+      new Card(new Nine, new Diamond),
+      new Card(new Jack, new Diamond),
+      new Card(new King, new Diamond)
     )
   }
 

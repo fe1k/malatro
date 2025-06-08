@@ -13,19 +13,19 @@ class FourOfAKindTest extends munit.FunSuite {
 
   override def beforeEach(context: BeforeEach): Unit = {
     validFourOfAKind = ArrayBuffer(
-      new Card(Ace, Heart),
-      new Card(Ace, Diamond),
-      new Card(Ace, Spade),
-      new Card(Ace, Club),
-      new Card(King, Heart)
+      new Card(new Ace, new Heart),
+      new Card(new Ace, new Diamond),
+      new Card(new Ace, new Spade),
+      new Card(new Ace, new Club),
+      new Card(new King, new Heart)
     )
-    
+
     invalidFourOfAKind = ArrayBuffer(
-      new Card(Queen, Heart),
-      new Card(Queen, Diamond),
-      new Card(Queen, Spade),
-      new Card(Five, Club),
-      new Card(Seven, Heart)
+      new Card(new Queen, new Heart),
+      new Card(new Queen, new Diamond),
+      new Card(new Queen, new Spade),
+      new Card(new Five, new Club),
+      new Card(new Seven, new Heart)
     )
   }
 
@@ -38,5 +38,4 @@ class FourOfAKindTest extends munit.FunSuite {
     val combination = new FourOfAKind
     assert(!combination.isCombination(invalidFourOfAKind))
   }
-  
 }

@@ -14,17 +14,17 @@ class CardTest extends FunSuite {
   var nullCard: Card = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    aceOfClubs = new Card(Ace, Club)
-    aceOfSpades = new Card(Ace, Spade)
-    twoOfClubs = new Card(Two, Club)
-    twoOfSpades = new Card(Two, Spade)
-    kingOfHearts = new Card(King, Heart)
-    queenOfDiamonds = new Card(Queen, Diamond)
+    aceOfClubs = new Card(new Ace, new Club)
+    aceOfSpades = new Card(new Ace, new Spade)
+    twoOfClubs = new Card(new Two, new Club)
+    twoOfSpades = new Card(new Two, new Spade)
+    kingOfHearts = new Card(new King, new Heart)
+    queenOfDiamonds = new Card(new Queen, new Diamond)
     nullCard = null
   }
 
   test("equals - identical cards should be equal") {
-    assertEquals(aceOfClubs, new Card(Ace, Club))
+    assertEquals(aceOfClubs, new Card(new Ace, new Club))
   }
 
   test("equals - different suits should make cards unequal") {
@@ -48,12 +48,12 @@ class CardTest extends FunSuite {
   }
 
   test("getRank - should return the correct rank as Rank type") {
-    assertEquals(aceOfClubs.rank, Ace)
-    assertEquals(kingOfHearts.rank, King)
+    assertEquals(aceOfClubs.rank, new Ace)
+    assertEquals(kingOfHearts.rank, new King)
   }
 
   test("getSuit - should return the correct suit as Suit type") {
-    assertEquals(aceOfClubs.suit, Club)
-    assertEquals(queenOfDiamonds.suit, Diamond)
+    assertEquals(aceOfClubs.suit, new Club)
+    assertEquals(queenOfDiamonds.suit, new Diamond)
   }
 }

@@ -1,6 +1,7 @@
 package pokercombinations.combinations
 
 import cards.Card
+import jokers.Joker
 import score.Score
 
 import scala.collection.mutable.ArrayBuffer
@@ -30,4 +31,6 @@ class FullHouse extends AbstractGroup(
     val counts = countRanks(cards).values.to(ArrayBuffer).sorted
     counts == ArrayBuffer(2, 3) || counts == ArrayBuffer(3, 2)
   }
+
+  def applyEffect(score: Score, j: Joker): Score = j.applyEffectToCombination(this, score)
 }

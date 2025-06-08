@@ -11,7 +11,6 @@ abstract class AbstractRank(
                            ) extends Rank {
   def value: Int = _value
   def order: Int = _order
+  def secondaryOrder: Option[Int] = None
   def kind: String = _kind
-
-  def applyEffect(score: Score, j: Joker): Score = j.applyEffectToType(this.kind, score)
 }

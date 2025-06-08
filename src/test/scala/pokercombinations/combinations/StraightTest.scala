@@ -1,7 +1,7 @@
 package pokercombinations.combinations
 
 import cards.Card
-import cards.ranks.*
+import cards.ranks._
 import cards.suits.{Club, Diamond, Heart, Spade}
 import munit.FunSuite
 
@@ -17,51 +17,51 @@ class StraightTest extends munit.FunSuite {
 
   override def beforeEach(context: BeforeEach): Unit = {
     normalStraight = ArrayBuffer(
-      new Card(Five, Heart),
-      new Card(Six, Diamond),
-      new Card(Seven, Spade),
-      new Card(Eight, Club),
-      new Card(Nine, Heart)
+      new Card(new Five, new Heart),
+      new Card(new Six, new Diamond),
+      new Card(new Seven, new Spade),
+      new Card(new Eight, new Club),
+      new Card(new Nine, new Heart)
     )
 
     aceLowStraight = ArrayBuffer(
-      new Card(Ace, Heart),
-      new Card(Two, Diamond),
-      new Card(Three, Spade),
-      new Card(Four, Club),
-      new Card(Five, Heart)
+      new Card(new Ace, new Heart),
+      new Card(new Two, new Diamond),
+      new Card(new Three, new Spade),
+      new Card(new Four, new Club),
+      new Card(new Five, new Heart)
     )
 
     aceHighStraight = ArrayBuffer(
-      new Card(Ten, Heart),
-      new Card(Jack, Diamond),
-      new Card(Queen, Spade),
-      new Card(King, Club),
-      new Card(Ace, Heart)
+      new Card(new Ten, new Heart),
+      new Card(new Jack, new Diamond),
+      new Card(new Queen, new Spade),
+      new Card(new King, new Club),
+      new Card(new Ace, new Heart)
     )
 
     straightFlush = ArrayBuffer(
-      new Card(Six, Diamond),
-      new Card(Seven, Diamond),
-      new Card(Eight, Diamond),
-      new Card(Nine, Diamond),
-      new Card(Ten, Diamond)
+      new Card(new Six, new Diamond),
+      new Card(new Seven, new Diamond),
+      new Card(new Eight, new Diamond),
+      new Card(new Nine, new Diamond),
+      new Card(new Ten, new Diamond)
     )
 
     fourCardSequence = ArrayBuffer(
-      new Card(Six, Heart),
-      new Card(Seven, Diamond),
-      new Card(Eight, Spade),
-      new Card(Nine, Club),
-      new Card(Jack, Heart)
+      new Card(new Six, new Heart),
+      new Card(new Seven, new Diamond),
+      new Card(new Eight, new Spade),
+      new Card(new Nine, new Club),
+      new Card(new Jack, new Heart)
     )
 
     nonConsecutive = ArrayBuffer(
-      new Card(Two, Heart),
-      new Card(Four, Diamond),
-      new Card(Six, Spade),
-      new Card(Eight, Club),
-      new Card(Ten, Heart)
+      new Card(new Two, new Heart),
+      new Card(new Four, new Diamond),
+      new Card(new Six, new Spade),
+      new Card(new Eight, new Club),
+      new Card(new Ten, new Heart)
     )
   }
 

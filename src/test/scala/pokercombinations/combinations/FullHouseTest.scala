@@ -16,27 +16,27 @@ class FullHouseTest extends munit.FunSuite {
 
   override def beforeEach(context: BeforeEach): Unit = {
     validFullHouse = ArrayBuffer(
-      new Card(King, Heart),
-      new Card(King, Diamond),
-      new Card(King, Spade),
-      new Card(Five, Club),
-      new Card(Five, Heart)
+      new Card(new King, new Heart),
+      new Card(new King, new Diamond),
+      new Card(new King, new Spade),
+      new Card(new Five, new Club),
+      new Card(new Five, new Heart)
     )
-    
+
     threeOfAKind = ArrayBuffer(
-      new Card(Queen, Heart),
-      new Card(Queen, Diamond),
-      new Card(Queen, Spade),
-      new Card(Seven, Club),
-      new Card(Five, Heart)
+      new Card(new Queen, new Heart),
+      new Card(new Queen, new Diamond),
+      new Card(new Queen, new Spade),
+      new Card(new Seven, new Club),
+      new Card(new Five, new Heart)
     )
-    
+
     twoPair = ArrayBuffer(
-      new Card(Ten, Heart),
-      new Card(Ten, Diamond),
-      new Card(Five, Club),
-      new Card(Five, Heart),
-      new Card(Ace, Spade)
+      new Card(new Ten, new Heart),
+      new Card(new Ten, new Diamond),
+      new Card(new Five, new Club),
+      new Card(new Five, new Heart),
+      new Card(new Ace, new Spade)
     )
   }
 

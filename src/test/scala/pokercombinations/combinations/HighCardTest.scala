@@ -13,19 +13,19 @@ class HighCardTest extends munit.FunSuite {
 
   override def beforeEach(context: BeforeEach): Unit = {
     highCardHand = ArrayBuffer(
-      new Card(Ace, Heart),
-      new Card(King, Diamond),
-      new Card(Jack, Spade),
-      new Card(Seven, Club),
-      new Card(Two, Heart)
+      new Card(new Ace, new Heart),
+      new Card(new King, new Diamond),
+      new Card(new Jack, new Spade),
+      new Card(new Seven, new Club),
+      new Card(new Two, new Heart)
     )
 
     pairHand = ArrayBuffer(
-      new Card(Jack, Heart),
-      new Card(Jack, Diamond),
-      new Card(Two, Spade),
-      new Card(Three, Club),
-      new Card(Four, Heart)
+      new Card(new Jack, new Heart),
+      new Card(new Jack, new Diamond),
+      new Card(new Two, new Spade),
+      new Card(new Three, new Club),
+      new Card(new Four, new Heart)
     )
   }
 

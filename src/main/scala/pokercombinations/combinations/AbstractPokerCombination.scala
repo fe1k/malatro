@@ -25,9 +25,7 @@ abstract class AbstractPokerCombination(
   
   /** Setter for baseScore */
   def baseScore_=(newBaseScore: Score): Unit = _baseScore = newBaseScore
-
-  def applyEffect(score: Score, j: Joker): Score = j.applyEffectToCombination(this, score)
-
+  
   /** Checks if two combinations are equal (same name) */
   override def equals(obj: Any): Boolean = {
     if (obj.isInstanceOf[PokerCombination]) {

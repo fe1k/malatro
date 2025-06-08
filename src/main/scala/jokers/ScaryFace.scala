@@ -1,6 +1,7 @@
 package jokers
 
 import cards.Card
+import cards.ranks.{Ace, Jack, King, Queen}
 import score.Score
 
 import scala.collection.mutable.ArrayBuffer
@@ -16,11 +17,15 @@ import scala.collection.mutable.ArrayBuffer
 class ScaryFace
   extends AbstractJoker("Played face cards give +30 Chips when scored") {
 
-  override def applyEffectToType(kind: String, score: Score): Score = {
-    if (kind == "Face") {
-      Score(score.chips + 30, score.mult)
-    } else{
-      score
-    }
+  override def applyEffectToRank(jack: Jack, score: Score): Score = {
+    Score(score.chips + 30, score.mult)
+  }
+
+  override def applyEffectToRank(queen: Queen, score: Score): Score = {
+    Score(score.chips + 30, score.mult)
+  }
+
+  override def applyEffectToRank(king: King, score: Score): Score = {
+    Score(score.chips + 30, score.mult)
   }
 }

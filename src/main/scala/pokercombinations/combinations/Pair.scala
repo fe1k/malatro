@@ -1,6 +1,7 @@
 package pokercombinations.combinations
 
 import cards.Card
+import jokers.Joker
 import score.Score
 
 import scala.collection.mutable.ArrayBuffer
@@ -27,4 +28,6 @@ class Pair extends AbstractGroup(
   def isCombination(cards: ArrayBuffer[Card]): Boolean = {
     hasGroupOfSize(cards, 2)
   }
+
+  def applyEffect(score: Score, j: Joker): Score = j.applyEffectToCombination(this, score)
 }

@@ -18,51 +18,51 @@ class HandEvaluatorTest extends munit.FunSuite {
 
   override def beforeEach(context: BeforeEach): Unit = {
     straightFlushHand = ArrayBuffer(
-      new Card(Ten, Heart),
-      new Card(Jack, Heart),
-      new Card(Queen, Heart),
-      new Card(King, Heart),
-      new Card(Ace, Heart)
+      new Card(new Ten, new Heart),
+      new Card(new Jack, new Heart),
+      new Card(new Queen, new Heart),
+      new Card(new King, new Heart),
+      new Card(new Ace, new Heart)
     )
 
     fourOfAKindHand = ArrayBuffer(
-      new Card(Ace, Heart),
-      new Card(Ace, Diamond),
-      new Card(Ace, Spade),
-      new Card(Ace, Club),
-      new Card(King, Heart)
+      new Card(new Ace, new Heart),
+      new Card(new Ace, new Diamond),
+      new Card(new Ace, new Spade),
+      new Card(new Ace, new Club),
+      new Card(new King, new Heart)
     )
 
     fullHouseHand = ArrayBuffer(
-      new Card(King, Heart),
-      new Card(King, Diamond),
-      new Card(King, Spade),
-      new Card(Five, Club),
-      new Card(Five, Heart)
+      new Card(new King, new Heart),
+      new Card(new King, new Diamond),
+      new Card(new King, new Spade),
+      new Card(new Five, new Club),
+      new Card(new Five, new Heart)
     )
 
     flushHand = ArrayBuffer(
-      new Card(Ace, Heart),
-      new Card(Three, Heart),
-      new Card(Five, Heart),
-      new Card(Seven, Heart),
-      new Card(Nine, Heart)
+      new Card(new Ace, new Heart),
+      new Card(new Three, new Heart),
+      new Card(new Five, new Heart),
+      new Card(new Seven, new Heart),
+      new Card(new Nine, new Heart)
     )
 
     straightHand = ArrayBuffer(
-      new Card(Six, Heart),
-      new Card(Seven, Diamond),
-      new Card(Eight, Spade),
-      new Card(Nine, Club),
-      new Card(Ten, Heart)
+      new Card(new Six, new Heart),
+      new Card(new Seven, new Diamond),
+      new Card(new Eight, new Spade),
+      new Card(new Nine, new Club),
+      new Card(new Ten, new Heart)
     )
 
     highCardHand = ArrayBuffer(
-      new Card(Ace, Heart),
-      new Card(King, Diamond),
-      new Card(Queen, Spade),
-      new Card(Jack, Club),
-      new Card(Nine, Heart)
+      new Card(new Ace, new Heart),
+      new Card(new King, new Diamond),
+      new Card(new Queen, new Spade),
+      new Card(new Jack, new Club),
+      new Card(new Nine, new Heart)
     )
   }
 

@@ -35,9 +35,7 @@ abstract class AbstractStraight(
     for (card <- cards) {
       val rank = card.rank
       orders += rank.order
-      if (rank == Ace) {
-        orders += Ace.secondaryOrder
-      }
+      rank.secondaryOrder.foreach(orders += _)
     }
 
     val distinctSorted = orders.distinct.sorted

@@ -15,35 +15,35 @@ class FlushTest extends munit.FunSuite {
 
   override def beforeEach(context: BeforeEach): Unit = {
     validFlush = ArrayBuffer(
-      new Card(Ace, Heart),
-      new Card(Three, Heart),
-      new Card(Five, Heart),
-      new Card(Seven, Heart),
-      new Card(Nine, Heart)
+      new Card(new Ace, new Heart),
+      new Card(new Three, new Heart),
+      new Card(new Five, new Heart),
+      new Card(new Seven, new Heart),
+      new Card(new Nine, new Heart)
     )
 
     straightFlush = ArrayBuffer(
-      new Card(Two, Diamond),
-      new Card(Three, Diamond),
-      new Card(Four, Diamond),
-      new Card(Five, Diamond),
-      new Card(Six, Diamond)
+      new Card(new Two, new Diamond),
+      new Card(new Three, new Diamond),
+      new Card(new Four, new Diamond),
+      new Card(new Five, new Diamond),
+      new Card(new Six, new Diamond)
     )
 
     fourOfSuit = ArrayBuffer(
-      new Card(King, Spade),
-      new Card(Two, Spade),
-      new Card(Five, Spade),
-      new Card(Seven, Spade),
-      new Card(Three, Heart)
+      new Card(new King, new Spade),
+      new Card(new Two, new Spade),
+      new Card(new Five, new Spade),
+      new Card(new Seven, new Spade),
+      new Card(new Three, new Heart)
     )
 
     mixedSuits = ArrayBuffer(
-      new Card(Ace, Heart),
-      new Card(King, Diamond),
-      new Card(Queen, Spade),
-      new Card(Jack, Club),
-      new Card(Ten, Heart)
+      new Card(new Ace, new Heart),
+      new Card(new King, new Diamond),
+      new Card(new Queen, new Spade),
+      new Card(new Jack, new Club),
+      new Card(new Ten, new Heart)
     )
   }
 

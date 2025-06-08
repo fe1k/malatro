@@ -19,9 +19,9 @@ class HandExceptionTest extends FunSuite {
   var fullJokerHand: Hand = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    aceOfSpades = new Card(Ace, Spade)
-    twoOfDiamonds = new Card(Two, Diamond)
-    evenStevenJoker = new EvenSteven()
+    aceOfSpades = new Card(new Ace, new Spade)
+    twoOfDiamonds = new Card(new Two, new Diamond)
+    evenStevenJoker = new EvenSteven
 
     emptyHand = new Hand(ArrayBuffer[Card](), ArrayBuffer[Joker]())
     fullCardHand = new Hand(ArrayBuffer.fill(8)(aceOfSpades), ArrayBuffer[Joker]())

@@ -4,4 +4,6 @@ import jokers.Joker
 import score.Score
 
 /** Represents the Club suit */
-object Club extends AbstractSuit("Club")
+class Club extends AbstractSuit("Club") {
+  def applyEffect(score: Score, j: Joker): Score = j.applyEffectToSuit(this, score)
+}

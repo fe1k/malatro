@@ -14,27 +14,27 @@ class TwoPairTest extends munit.FunSuite {
 
   override def beforeEach(context: BeforeEach): Unit = {
     validTwoPair = ArrayBuffer(
-      new Card(Ace, Heart),
-      new Card(Ace, Diamond),
-      new Card(King, Spade),
-      new Card(King, Club),
-      new Card(Queen, Heart)
+      new Card(new Ace, new Heart),
+      new Card(new Ace, new Diamond),
+      new Card(new King, new Spade),
+      new Card(new King, new Club),
+      new Card(new Queen, new Heart)
     )
 
     singlePair = ArrayBuffer(
-      new Card(Eight, Heart),
-      new Card(Eight, Diamond),
-      new Card(Seven, Spade),
-      new Card(Six, Club),
-      new Card(Five, Heart)
+      new Card(new Eight, new Heart),
+      new Card(new Eight, new Diamond),
+      new Card(new Seven, new Spade),
+      new Card(new Six, new Club),
+      new Card(new Five, new Heart)
     )
 
     fullHouse = ArrayBuffer(
-      new Card(Queen, Heart),
-      new Card(Queen, Diamond),
-      new Card(Queen, Spade),
-      new Card(Seven, Club),
-      new Card(Seven, Heart)
+      new Card(new Queen, new Heart),
+      new Card(new Queen, new Diamond),
+      new Card(new Queen, new Spade),
+      new Card(new Seven, new Club),
+      new Card(new Seven, new Heart)
     )
   }
 

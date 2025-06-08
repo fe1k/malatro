@@ -1,4 +1,9 @@
 package cards.suits
 
+import jokers.Joker
+import score.Score
+
 /** Represents the Spade suit */
-object Spade extends AbstractSuit("Spade")
+class Spade extends AbstractSuit("Spade") {
+  def applyEffect(score: Score, j: Joker): Score = j.applyEffectToSuit(this, score)
+}
