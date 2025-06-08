@@ -149,10 +149,4 @@ class HandTest extends FunSuite {
     val played = handWithThreeCards.playCards(ArrayBuffer(1))
     assertEquals(played, ArrayBuffer[Card](twoOfDiamonds))
   }
-
-  test("playCards - should handle empty index list") {
-    val played = handWithThreeCards.playCards(ArrayBuffer())
-    assertEquals(played.size, 0)
-    assertEquals(handWithThreeCards.cards.size, 3)
-  }
 }

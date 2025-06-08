@@ -1,8 +1,14 @@
 package cards.suits
 
-import jokers.Joker
-import score.Score
-
 abstract class AbstractSuit  (private val _name: String) extends Suit {
   def name: String = _name
+
+  override def equals(obj: Any): Boolean = {
+    if (obj.isInstanceOf[Suit]){
+      val that = obj.asInstanceOf[Suit]
+      this.name == that.name
+    }else{
+      false
+    }
+  }
 }

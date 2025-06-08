@@ -13,4 +13,13 @@ abstract class AbstractRank(
   def order: Int = _order
   def secondaryOrder: Option[Int] = None
   def kind: String = _kind
+
+  override def equals(obj: Any): Boolean = {
+    if (obj.isInstanceOf[Rank]) {
+      val that = obj.asInstanceOf[Rank]
+      this.order == that.order
+    } else {
+      false
+    }
+  }
 }
