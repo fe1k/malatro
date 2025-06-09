@@ -36,5 +36,11 @@ trait Rank {
    */
   def kind: String
 
+  /**
+   * Modifies a score according to rank's interaction with a joker
+   * @param score Current score
+   * @param j Joker that modifies the score
+   * @return Score with rank-specific modifications applied
+   */
   def applyEffect(score: Score, j: Joker): Score
 }

@@ -22,4 +22,6 @@ abstract class AbstractRank(
       false
     }
   }
+
+  def applyEffect(score: Score, j: Joker): Score
 }
