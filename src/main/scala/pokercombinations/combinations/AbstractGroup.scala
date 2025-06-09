@@ -2,6 +2,7 @@ package pokercombinations.combinations
 
 import cards.Card
 import cards.ranks.Rank
+import jokers.Joker
 import score.Score
 
 import scala.collection.mutable
@@ -23,9 +24,6 @@ abstract class AbstractGroup(
                               _name: String,
                               _baseScore: Score
                             ) extends AbstractPokerCombination(_name, _baseScore) {
-  
-  def isCombination(cards: ArrayBuffer[Card]): Boolean
-
   /** Counts how many times each rank appears in the given cards.
    *
    * @param cards Cards to analyze.
@@ -67,4 +65,8 @@ abstract class AbstractGroup(
                        ): Boolean = {
     countRanks(cards).values.count(_ == groupSize) == 2
   }
+
+  def isCombination(cards: ArrayBuffer[Card]): Boolean
+  
+  def applyEffect(score: Score, j: Joker): Score
 }

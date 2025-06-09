@@ -2,6 +2,7 @@ package pokercombinations.combinations
 
 import cards.Card
 import cards.ranks.Ace
+import jokers.Joker
 import score.Score
 
 import scala.collection.mutable.ArrayBuffer
@@ -55,4 +56,8 @@ abstract class AbstractStraight(
     }
     found
   }
+
+  def isCombination(cards: ArrayBuffer[Card]): Boolean
+
+  def applyEffect(score: Score, j: Joker): Score
 }

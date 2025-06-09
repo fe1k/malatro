@@ -3,12 +3,11 @@ package cards
 import cards.ranks.*
 import cards.suits.*
 import jokers.{EvenSteven, GreedyJoker, Joker}
-import munit.FunSuite
 import score.Score
 
 import scala.collection.mutable.ArrayBuffer
 
-class CardTest extends FunSuite {
+class CardTest extends munit.FunSuite {
   var aceOfClubs: Card = _
   var aceOfSpades: Card = _
   var twoOfClubs: Card = _
@@ -86,19 +85,19 @@ class CardTest extends FunSuite {
   }
 
   test("applyScore - should apply rank joker effect after adding rank value to chips") {
-    // 1. First it adds rank value to chips: (0,0) -> (2,0)
+    // 1. First, it adds rank value to chips: (0,0) -> (2,0)
     // 2. Then, it applies EvenSteven's effect: (2,0) -> (2,4)
     assertEquals(twoOfClubs.applyScore(emptyScore, evenStevenJokerList), new Score(2, 4))
   }
 
   test("applyScore - should apply suit joker effect after adding rank value to chips") {
-    // 1. First it adds rank value to chips: (0,0) -> (10,0)
+    // 1. First, it adds rank value to chips: (0,0) -> (10,0)
     // 2. Then, it applies GreedyJoker's effect: (10,0) -> (10,3)
     assertEquals(queenOfDiamonds.applyScore(emptyScore, greedyJokerList), new Score(10, 3))
   }
 
   test("applyScore - should apply multiple jokers sequentially") {
-    // 1. First it adds rank value to chips: (0,0) -> (2,0)
+    // 1. First, it adds rank value to chips: (0,0) -> (2,0)
     // 2. Then, it applies suits effects (GreedyJoker): (2,0) -> (2,3)
     // 3. Finally, it applies ranks effects (EvenSteven): (2,3) -> (2,7)
     assertEquals(twoOfDiamonds.applyScore(emptyScore, twoJokerList), new Score(2, 7))

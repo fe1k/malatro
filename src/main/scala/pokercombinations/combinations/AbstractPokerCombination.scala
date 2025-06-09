@@ -1,7 +1,10 @@
 package pokercombinations.combinations
 
+import cards.Card
 import jokers.Joker
 import score.Score
+
+import scala.collection.mutable.ArrayBuffer
 
 /** Abstract base class for poker hand combinations.
  *
@@ -16,14 +19,10 @@ abstract class AbstractPokerCombination(
                                          private val _name: String,
                                          private var _baseScore: Score
                                        ) extends PokerCombination {
-
-  /** Getter for name */
   def name: String = _name
 1
-  /** Getter for baseScore */
   def baseScore: Score = _baseScore
   
-  /** Setter for baseScore */
   def baseScore_=(newBaseScore: Score): Unit = _baseScore = newBaseScore
   
   /** Checks if two combinations are equal (same name) */
@@ -35,4 +34,8 @@ abstract class AbstractPokerCombination(
       false
     }
   }
+
+  def isCombination(cards: ArrayBuffer[Card]): Boolean
+  
+  def applyEffect(score: Score, j: Joker): Score
 }

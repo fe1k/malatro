@@ -1,6 +1,7 @@
 package pokercombinations.combinations
 
 import cards.Card
+import jokers.Joker
 import score.Score
 
 import scala.collection.mutable.ArrayBuffer
@@ -21,9 +22,6 @@ abstract class AbstractFlush(
                               _name: String,
                               _baseScore: Score
                             ) extends AbstractPokerCombination(_name, _baseScore) {
-  
-  def isCombination(cards: ArrayBuffer[Card]): Boolean
-
   /** Checks if the given cards form a flush.
    *
    * A flush is 5 cards with the same suit.
@@ -34,4 +32,8 @@ abstract class AbstractFlush(
   def isFlush(cards: ArrayBuffer[Card]): Boolean = {
     cards.map(_.suit.name).distinct.size == 1 && cards.size == 5
   }
+
+  def isCombination(cards: ArrayBuffer[Card]): Boolean
+  
+  def applyEffect(score: Score, j: Joker): Score
 }
