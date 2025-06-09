@@ -2,6 +2,10 @@ package cards
 
 import cards.ranks.Rank
 import cards.suits.Suit
+import jokers.Joker
+import score.Score
+
+import scala.collection.mutable.ArrayBuffer
 
 /** Represents a playing card in a standard deck.
  *
@@ -35,5 +39,28 @@ class Card(private var _rank: Rank, private var _suit: Suit) {
     }else{
       false
     }
+  }
+
+  /**
+   * Applies score modifications based on this card's suit and rank,
+   * using the provided list of jokers.
+   *
+   * The score is updated sequentially: each joker applies its effect
+   * to both the suit and the rank of this card, in order.
+   *
+   * @param score The initial score to modify.
+   * @param jokers The list of jokers to apply its effects.
+   * @return The final modified score after all joker effects.
+   */
+  def applyScore(score: Score, jokers: ArrayBuffer[Joker]): Score = {
+    var resultScore = new Score(score.chips + rank.value, score.mult)
+
+    for (j <- jokers) {
+      resultScore = suit.applyEffect(resultScore, j)
+
+      resultScore = rank.applyEffect(resultScore, j)
+    }
+
+    resultScore
   }
 }

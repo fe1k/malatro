@@ -26,5 +26,12 @@ trait PokerCombination {
    */
   def isCombination(cards: ArrayBuffer[Card]): Boolean
 
+  /**
+   * Modifies a score according to combination's interaction with a joker
+   *
+   * @param score Current score
+   * @param j Joker that modifies the score
+   * @return Score with combination-specific modifications applied
+   */
   def applyEffect(score: Score, j: Joker): Score
 }
