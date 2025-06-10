@@ -3,7 +3,8 @@ package pokercombinations.combinations
 import cards.Card
 import cards.ranks.*
 import cards.suits.{Club, Diamond, Heart, Spade}
-import munit.FunSuite
+import jokers.{DeviousJoker, Joker}
+import score.Score
 
 import scala.collection.mutable.ArrayBuffer
 
@@ -13,7 +14,13 @@ class StraightFlushTest extends munit.FunSuite {
   var lowStraightFlush: ArrayBuffer[Card] = _
   var straightNonFlush: ArrayBuffer[Card] = _
   var flushNonStraight: ArrayBuffer[Card] = _
+  
+  var deviousJoker: Joker = _
 
+  var combination: PokerCombination = _
+  
+  var emptyScore: Score = _
+  
   override def beforeEach(context: BeforeEach): Unit = {
     royalFlush = ArrayBuffer(
       new Card(new Ten, new Heart),
@@ -54,30 +61,35 @@ class StraightFlushTest extends munit.FunSuite {
       new Card(new Jack, new Diamond),
       new Card(new King, new Diamond)
     )
+    
+    deviousJoker = new DeviousJoker
+
+    combination = new StraightFlush
+    
+    emptyScore = new Score(0,0)
   }
 
   test("isCombination - Royal Flush should be valid") {
-    val sf = new StraightFlush
-    assert(sf.isCombination(royalFlush))
+    assert(combination.isCombination(royalFlush))
   }
 
   test("isCombination - Normal Straight Flush should be valid") {
-    val sf = new StraightFlush
-    assert(sf.isCombination(straightFlush))
+    assert(combination.isCombination(straightFlush))
   }
 
   test("isCombination - StraightFlush with Ace should be valid") {
-    val sf = new StraightFlush
-    assert(sf.isCombination(lowStraightFlush))
+    assert(combination.isCombination(lowStraightFlush))
   }
 
   test("isCombination - Straight but not Flush should be invalid") {
-    val sf = new StraightFlush
-    assert(!sf.isCombination(straightNonFlush))
+    assert(!combination.isCombination(straightNonFlush))
   }
 
   test("isCombination - Flush but not Straight should be invalid") {
-    val sf = new StraightFlush
-    assert(!sf.isCombination(flushNonStraight))
+    assert(!combination.isCombination(flushNonStraight))
+  }
+
+  test("applyEffect - should return a modified Score when combination triggers joker's ability") {
+    assertEquals(combination.applyEffect(emptyScore, deviousJoker), new Score(100, 0))
   }
 }

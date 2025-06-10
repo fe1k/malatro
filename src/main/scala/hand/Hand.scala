@@ -62,9 +62,9 @@ class Hand (private var _cards: ArrayBuffer[Card],
   /** Setter for jokers */
   def jokers_=(newJokers: ArrayBuffer[Joker]): Unit = _jokers = newJokers
   /** Setter for playCount */
-  def playCount_=(newPlayCount: Int): Unit = _playCount = newPlayCount
+  private[hand] def playCount_=(newPlayCount: Int): Unit = _playCount = newPlayCount
   /** Setter for discardCount */
-  def discardCount_=(newDiscardCount: Int): Unit = _discardCount = newDiscardCount
+  private[hand] def discardCount_=(newDiscardCount: Int): Unit = _discardCount = newDiscardCount
   
   /** Checks if two hands are equal (same cards and jokers). */
   override def equals(obj: Any): Boolean = {

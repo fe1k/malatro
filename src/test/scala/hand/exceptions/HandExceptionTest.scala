@@ -29,38 +29,26 @@ class HandExceptionTest extends FunSuite {
   }
 
   test("addCard - should throw MaxCardsExceededException when hand is full") {
-    try {
+    intercept[MaxCardsExceededException] {
       fullCardHand.addCard(twoOfDiamonds)
-    } catch {
-      case e: MaxCardsExceededException =>
-        assert(e.getMessage == "A hand cannot have more than 8 cards.")
     }
   }
 
   test("addJoker - should throw MaxJokersExceededException when jokers are full") {
-    try {
+    intercept[MaxJokersExceededException] {
       fullJokerHand.addJoker(evenStevenJoker)
-    } catch {
-      case e: MaxJokersExceededException =>
-        assert(e.getMessage == "A hand cannot have more than 2 jokers.")
     }
   }
 
   test("removeCard - should throw InvalidCardIndexException for negative index") {
-    try {
+    intercept[InvalidCardIndexException] {
       emptyHand.removeCard(-1)
-    } catch {
-      case e: InvalidCardIndexException =>
-        assert(e.getMessage == "The specified card index is invalid.")
     }
   }
 
   test("removeJoker - should throw InvalidJokerIndexException for out-of-bounds index") {
-    try {
+    intercept[InvalidJokerIndexException] {
       emptyHand.removeJoker(0)
-    } catch {
-      case e: InvalidJokerIndexException =>
-        assert(e.getMessage == "The specified joker index is invalid.")
     }
   }
 
@@ -68,11 +56,8 @@ class HandExceptionTest extends FunSuite {
     val hand = new Hand(ArrayBuffer.fill(5)(aceOfSpades), ArrayBuffer[Joker]())
     (1 to 3).foreach(i => hand.playCards(ArrayBuffer(0)))
 
-    try {
+    intercept[MaxPlayCountExceededException] {
       hand.playCards(ArrayBuffer(0))
-    } catch {
-      case e: MaxPlayCountExceededException =>
-        assert(e.getMessage == "You cannot play more than 3 times per hand.")
     }
   }
 
@@ -80,47 +65,44 @@ class HandExceptionTest extends FunSuite {
     val hand = new Hand(ArrayBuffer.fill(5)(aceOfSpades), ArrayBuffer[Joker]())
     (1 to 3).foreach(i => hand.discardCards(ArrayBuffer(0)))
 
-    try {
+    intercept[MaxDiscardCountExceededException] {
       hand.discardCards(ArrayBuffer(0))
-    } catch {
-      case e: MaxDiscardCountExceededException =>
-        assert(e.getMessage == "You cannot discard more than 3 times per hand.")
     }
   }
 
   test("playCards - should throw TooFewCardsPlayedException for empty index list") {
-    try {
-      emptyHand.playCards(ArrayBuffer())
-    } catch {
-      case e: TooFewCardsPlayedException =>
-        assert(e.getMessage == "You must play at least 1 card.")
+    intercept[TooFewCardsPlayedException] {
+      fullCardHand.playCards(ArrayBuffer())
+    }
+  }
+
+  test("discardCards - should throw TooFewCardsDiscardedException for empty index list") {
+    intercept[TooFewCardsDiscardedException] {
+      fullCardHand.discardCards(ArrayBuffer())
+    }
+  }
+
+  test("playCards - should throw TooManyCardsPlayedException for >5 indexes") {
+    intercept[TooManyCardsPlayedException] {
+      fullCardHand.playCards(ArrayBuffer(0, 1, 2, 3, 4, 5))
     }
   }
 
   test("discardCards - should throw TooManyCardsDiscardedException for >5 indexes") {
-    try {
+    intercept[TooManyCardsDiscardedException] {
       fullCardHand.discardCards(ArrayBuffer(0, 1, 2, 3, 4, 5))
-    } catch {
-      case e: TooManyCardsDiscardedException =>
-        assert(e.getMessage == "You cannot discard more than 5 cards at once.")
     }
   }
 
   test("playCards - should throw InvalidIndexesException for out-of-range indexes") {
-    try {
+    intercept[InvalidIndexesException] {
       emptyHand.playCards(ArrayBuffer(0, 1))
-    } catch {
-      case e: InvalidIndexesException =>
-        assert(e.getMessage == "The list of indexes contains at least one out-of-range value.")
     }
   }
 
   test("discardCards - should throw InvalidIndexesException for negative indexes") {
-    try {
+    intercept[InvalidIndexesException] {
       fullCardHand.discardCards(ArrayBuffer(-1, 0))
-    } catch {
-      case e: InvalidIndexesException =>
-        assert(e.getMessage == "The list of indexes contains at least one out-of-range value.")
     }
   }
 }

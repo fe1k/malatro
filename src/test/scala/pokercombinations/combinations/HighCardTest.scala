@@ -3,13 +3,20 @@ package pokercombinations.combinations
 import cards.Card
 import cards.ranks.*
 import cards.suits.{Club, Diamond, Heart, Spade}
-import munit.FunSuite
+import jokers.{DeviousJoker, Joker}
+import score.Score
 
 import scala.collection.mutable.ArrayBuffer
 
 class HighCardTest extends munit.FunSuite {
   var highCardHand: ArrayBuffer[Card] = _
   var pairHand: ArrayBuffer[Card] = _
+
+  var deviousJoker: Joker = _
+  
+  var combination: PokerCombination = _
+  
+  var emptyScore: Score = _
 
   override def beforeEach(context: BeforeEach): Unit = {
     highCardHand = ArrayBuffer(
@@ -27,15 +34,23 @@ class HighCardTest extends munit.FunSuite {
       new Card(new Three, new Club),
       new Card(new Four, new Heart)
     )
+    
+    deviousJoker = new DeviousJoker
+
+    combination = new HighCard
+    
+    emptyScore = new Score(0,0)
   }
 
   test("isCombination - should accept any hand without combinations") {
-    val combination = new HighCard
     assert(combination.isCombination(highCardHand))
   }
   
   test("isCombination - should accept any combination") {
-    val combination = new HighCard
     assert(combination.isCombination(pairHand))
+  }
+
+  test("applyEffect - should return as unmodified Score when combination doesn't trigger joker's ability") {
+    assertEquals(combination.applyEffect(emptyScore, deviousJoker), new Score(0, 0))
   }
 }

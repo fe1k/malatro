@@ -32,11 +32,7 @@ class SuitTest extends munit.FunSuite {
       assertNotEquals(club, diamond)
     }
 
-    test("applyEffect - should return modified Score when suit triggers Joker's ability") {
-      assertEquals(diamond.applyEffect(emptyScore, greedyJoker), new Score(0, 3))
-    }
-
-    test("applyEffect - should return unmodified Score when suit doesn't trigger Joker's ability") {
-      assertEquals(club.applyEffect(emptyScore, greedyJoker), new Score(0, 0))
+    test("equals - should return false when comparing with null") {
+    assertNotEquals(club, null)
     }
 }

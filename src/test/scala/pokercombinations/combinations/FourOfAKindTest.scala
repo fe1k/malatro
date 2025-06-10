@@ -3,13 +3,20 @@ package pokercombinations.combinations
 import cards.Card
 import cards.ranks.*
 import cards.suits.{Club, Diamond, Heart, Spade}
-import munit.FunSuite
+import jokers.{DeviousJoker, Joker}
+import score.Score
 
 import scala.collection.mutable.ArrayBuffer
 
 class FourOfAKindTest extends munit.FunSuite {
   var validFourOfAKind: ArrayBuffer[Card] = _
   var invalidFourOfAKind: ArrayBuffer[Card] = _
+  
+  var deviousJoker: Joker = _
+  
+  var combination: PokerCombination = _
+  
+  var emptyScore: Score = _
 
   override def beforeEach(context: BeforeEach): Unit = {
     validFourOfAKind = ArrayBuffer(
@@ -27,15 +34,23 @@ class FourOfAKindTest extends munit.FunSuite {
       new Card(new Five, new Club),
       new Card(new Seven, new Heart)
     )
+    
+    deviousJoker = new DeviousJoker
+    
+    combination = new FourOfAKind
+    
+    emptyScore = new Score(0,0)
   }
 
   test("isCombination - should detect four cards of same rank") {
-    val combination = new FourOfAKind
     assert(combination.isCombination(validFourOfAKind))
   }
 
   test("isCombination - should reject other combinations") {
-    val combination = new FourOfAKind
     assert(!combination.isCombination(invalidFourOfAKind))
+  }
+
+  test("applyEffect - should return as unmodified Score when combination doesn't trigger joker's ability") {
+    assertEquals(combination.applyEffect(emptyScore, deviousJoker), new Score(0, 0))
   }
 }

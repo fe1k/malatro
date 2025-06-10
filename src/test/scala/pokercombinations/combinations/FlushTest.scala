@@ -3,7 +3,9 @@ package pokercombinations.combinations
 import cards.Card
 import cards.ranks.*
 import cards.suits.{Club, Diamond, Heart, Spade}
+import jokers.{DeviousJoker, Joker}
 import munit.FunSuite
+import score.Score
 
 import scala.collection.mutable.ArrayBuffer
 
@@ -12,6 +14,12 @@ class FlushTest extends munit.FunSuite {
   var straightFlush: ArrayBuffer[Card] = _
   var fourOfSuit: ArrayBuffer[Card] = _
   var mixedSuits: ArrayBuffer[Card] = _
+  
+  var deviousJoker: Joker = _
+
+  var combination: PokerCombination = _
+  
+  var emptyScore: Score = _
 
   override def beforeEach(context: BeforeEach): Unit = {
     validFlush = ArrayBuffer(
@@ -45,25 +53,31 @@ class FlushTest extends munit.FunSuite {
       new Card(new Jack, new Club),
       new Card(new Ten, new Heart)
     )
+    
+    deviousJoker = new DeviousJoker
+
+    combination = new Flush
+    
+    emptyScore = new Score(0,0)
   }
 
   test("isCombination - should detect five cards of same suit") {
-    val combination = new Flush
     assert(combination.isCombination(validFlush))
   }
 
   test("isCombination - should accept straight flush") {
-    val combination = new Flush
     assert(combination.isCombination(straightFlush))
   }
 
   test("isCombination - should reject four cards of same suit") {
-    val combination = new Flush
     assert(!combination.isCombination(fourOfSuit))
   }
 
   test("isCombination - should reject mixed suits") {
-    val combination = new Flush
     assert(!combination.isCombination(mixedSuits))
+  }
+
+  test("applyEffect - should return as unmodified Score when combination doesn't trigger joker's ability") {
+    assertEquals(combination.applyEffect(emptyScore, deviousJoker), new Score(0, 0))
   }
 }

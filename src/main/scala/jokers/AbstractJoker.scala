@@ -1,12 +1,9 @@
   package jokers
 
-  import cards.Card
   import cards.ranks.{Ace, Eight, Five, Four, Jack, King, Nine, Queen, Rank, Seven, Six, Ten, Three, Two}
   import cards.suits.{Club, Diamond, Heart, Spade}
   import pokercombinations.combinations.{Flush, FourOfAKind, FullHouse, HighCard, Pair, PokerCombination, Straight, StraightFlush, ThreeOfAKind, TwoPair}
   import score.Score
-
-  import scala.collection.mutable.ArrayBuffer
 
   /** Abstract base class for implementing jokers
    *

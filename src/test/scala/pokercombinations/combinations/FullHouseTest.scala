@@ -3,7 +3,8 @@ package pokercombinations.combinations
 import cards.Card
 import cards.ranks.*
 import cards.suits.{Club, Diamond, Heart, Spade}
-import munit.FunSuite
+import jokers.{DeviousJoker, Joker}
+import score.Score
 
 import scala.collection.mutable.ArrayBuffer
 
@@ -13,6 +14,12 @@ class FullHouseTest extends munit.FunSuite {
   var twoPair: ArrayBuffer[Card] = _
   var fourOfAKind: ArrayBuffer[Card] = _
   var pair: ArrayBuffer[Card] = _
+  
+  var deviousJoker: Joker = _
+  
+  var combination: PokerCombination = _
+  
+  var emptyScore: Score = _
 
   override def beforeEach(context: BeforeEach): Unit = {
     validFullHouse = ArrayBuffer(
@@ -38,20 +45,27 @@ class FullHouseTest extends munit.FunSuite {
       new Card(new Five, new Heart),
       new Card(new Ace, new Spade)
     )
+
+    deviousJoker = new DeviousJoker
+    
+    combination = new FullHouse
+    
+    emptyScore = new Score(0,0)
   }
 
   test("isCombination - should detect a full house") {
-    val combination = new FullHouse
     assert(combination.isCombination(validFullHouse))
   }
 
   test("isCombination - should reject three of a kind without pair") {
-    val combination = new FullHouse
     assert(!combination.isCombination(threeOfAKind))
   }
 
   test("isCombination - should reject other hands") {
-    val combination = new FullHouse
     assert(!combination.isCombination(twoPair))
+  }
+
+  test("applyEffect - should return as unmodified Score when combination doesn't trigger joker's ability") {
+    assertEquals(combination.applyEffect(emptyScore, deviousJoker), new Score(0, 0))
   }
 }

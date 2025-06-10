@@ -134,6 +134,16 @@ class HandTest extends FunSuite {
     assertEquals(handWithAceAndDevious.discardCount, 1)
   }
 
+  test("playCount_= - should set play count correctly") {
+    handWithAceAndDevious.playCount_=(2)
+    assertEquals(handWithAceAndDevious.playCount, 2)
+  }
+
+  test("discardCount_= - should set discard count correctly") {
+    handWithAceAndDevious.discardCount_=(1)
+    assertEquals(handWithAceAndDevious.discardCount, 1)
+  }
+
   test("cards= - should set a new ArrayBuffer of cards correctly") {
     handWithAceAndDevious.cards = ArrayBuffer[Card](twoOfDiamonds)
     assertEquals(handWithAceAndDevious.cards, ArrayBuffer[Card](new Card(new Two, new Diamond)))
@@ -142,16 +152,6 @@ class HandTest extends FunSuite {
   test("jokers= - should set a new ArrayBuffer of jokers correctly") {
     handWithAceAndDevious.jokers = ArrayBuffer[Joker](evenSteven)
     assertEquals(handWithAceAndDevious.jokers, ArrayBuffer[Joker](new EvenSteven))
-  }
-
-  test("playCount= - should set a new play count (Int) correctly") {
-    handWithAceAndDevious.playCount = 1
-    assertEquals(handWithAceAndDevious.playCount, 1)
-  }
-
-  test("discardCount= - should set a new discard count (Int) correctly") {
-    handWithAceAndDevious.discardCount = 1
-    assertEquals(handWithAceAndDevious.discardCount, 1)
   }
 
   test("addCard - should add a card to the hand") {

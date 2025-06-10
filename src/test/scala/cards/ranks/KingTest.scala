@@ -1,0 +1,24 @@
+package cards.ranks
+
+import jokers.{ScaryFace, Joker}
+import score.Score
+
+class KingTest extends munit.FunSuite {
+  var king: Rank = _
+  var emptyScore: Score = _
+  var scaryFace: Joker = _
+
+  override def beforeEach(context: BeforeEach): Unit = {
+    king = new King
+    emptyScore = new Score(0, 0)
+    scaryFace = new ScaryFace
+  }
+
+  test("secondaryOrder - should return None for non-Ace ranks") {
+    assertEquals(king.secondaryOrder, None)
+  }
+
+  test("applyEffect - should return a modified Score with +30 chips when rank triggers ScaryFace") {
+    assertEquals(king.applyEffect(emptyScore, scaryFace), new Score(30, 0))
+  }
+}

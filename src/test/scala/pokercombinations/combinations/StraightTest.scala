@@ -1,9 +1,10 @@
 package pokercombinations.combinations
 
 import cards.Card
-import cards.ranks._
+import cards.ranks.*
 import cards.suits.{Club, Diamond, Heart, Spade}
-import munit.FunSuite
+import jokers.{DeviousJoker, Joker}
+import score.Score
 
 import scala.collection.mutable.ArrayBuffer
 
@@ -14,6 +15,12 @@ class StraightTest extends munit.FunSuite {
   var straightFlush: ArrayBuffer[Card] = _
   var fourCardSequence: ArrayBuffer[Card] = _
   var nonConsecutive: ArrayBuffer[Card] = _
+
+  var deviousJoker: Joker = _
+  
+  var combination: PokerCombination = _
+  
+  var emptyScore: Score = _
 
   override def beforeEach(context: BeforeEach): Unit = {
     normalStraight = ArrayBuffer(
@@ -63,35 +70,39 @@ class StraightTest extends munit.FunSuite {
       new Card(new Eight, new Club),
       new Card(new Ten, new Heart)
     )
+
+    deviousJoker = new DeviousJoker
+    
+    combination = new Straight
+    
+    emptyScore = new Score(0,0)
   }
 
   test("isCombination - should detect a regular straight") {
-    val combination = new Straight
     assert(combination.isCombination(normalStraight))
   }
 
   test("isCombination - should detect Ace-low straight (A-2-3-4-5)") {
-    val combination = new Straight
     assert(combination.isCombination(aceLowStraight))
   }
 
   test("isCombination - should detect Ace-high straight (10-J-Q-K-A)") {
-    val combination = new Straight
     assert(combination.isCombination(aceHighStraight))
   }
 
   test("isCombination - should allow straight flush") {
-    val combination = new Straight
     assert(combination.isCombination(straightFlush))
   }
 
   test("isCombination - should reject four-card sequence") {
-    val combination = new Straight
     assert(!combination.isCombination(fourCardSequence))
   }
 
   test("isCombination - should reject non-consecutive cards") {
-    val combination = new Straight
     assert(!combination.isCombination(nonConsecutive))
+  }
+
+  test("applyEffect - should return a modified Score when combination triggers joker's ability") {
+    assertEquals(combination.applyEffect(emptyScore, deviousJoker), new Score(100, 0))
   }
 }

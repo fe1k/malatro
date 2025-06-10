@@ -49,12 +49,4 @@ class PokerCombinationTest extends FunSuite {
   test("equals - combination should equal itself") {
     assertEquals(combination, combination)
   }
-
-  test("applyEffect - should return modified Score when combination triggers Joker's ability") {
-    assertEquals(differentCombination.applyEffect(emptyScore, deviousJoker), new Score(100, 0))
-  }
-
-  test("applyEffect - should return unmodified Score when combination doesn't trigger Joker's ability") {
-    assertEquals(combination.applyEffect(emptyScore, deviousJoker), new Score(0, 0))
-  }
 }

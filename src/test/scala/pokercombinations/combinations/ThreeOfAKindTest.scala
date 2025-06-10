@@ -3,7 +3,8 @@ package pokercombinations.combinations
 import cards.Card
 import cards.ranks.*
 import cards.suits.{Club, Diamond, Heart, Spade}
-import munit.FunSuite
+import jokers.{DeviousJoker, Joker}
+import score.Score
 
 import scala.collection.mutable.ArrayBuffer
 
@@ -12,6 +13,12 @@ class ThreeOfAKindTest extends munit.FunSuite {
   var fullHouse: ArrayBuffer[Card] = _
   var twoPair: ArrayBuffer[Card] = _
 
+  var deviousJoker: Joker = _
+  
+  var combination: PokerCombination = _
+  
+  var emptyScore: Score = _
+  
   override def beforeEach(context: BeforeEach): Unit = {
     validThreeOfAKind = ArrayBuffer(
       new Card(new Queen, new Heart),
@@ -36,20 +43,27 @@ class ThreeOfAKindTest extends munit.FunSuite {
       new Card(new Five, new Heart),
       new Card(new Ace, new Spade)
     )
+
+    deviousJoker = new DeviousJoker
+    
+    combination = new ThreeOfAKind
+    
+    emptyScore = new Score(0,0)
   }
 
   test("isCombination - should detect three cards of same rank") {
-    val combination = new ThreeOfAKind
     assert(combination.isCombination(validThreeOfAKind))
   }
 
   test("isCombination - should allow full house") {
-    val combination = new ThreeOfAKind
     assert(combination.isCombination(fullHouse))
   }
 
   test("isCombination - should reject other hands") {
-    val combination = new ThreeOfAKind
     assert(!combination.isCombination(twoPair))
+  }
+
+  test("applyEffect - should return as unmodified Score when combination doesn't trigger joker's ability") {
+    assertEquals(combination.applyEffect(emptyScore, deviousJoker), new Score(0, 0))
   }
 }
