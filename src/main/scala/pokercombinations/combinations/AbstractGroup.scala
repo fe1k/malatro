@@ -29,14 +29,14 @@ abstract class AbstractGroup(
    * @param cards Cards to analyze.
    * @return A map from Rank to its frequency.
    */
-  def countRanks(cards: ArrayBuffer[Card]): mutable.Map[Int, Int] = {
-    val rankCounts: mutable.Map[Int, Int] = mutable.Map.empty
+  def countRanks(cards: ArrayBuffer[Card]): mutable.Map[Rank, Int] = {
+    val rankCounts: mutable.Map[Rank, Int] = mutable.Map.empty
 
     for (card <- cards){
-      if(rankCounts.contains(card.rank.order)) {
-        rankCounts(card.rank.order) += 1
+      if(rankCounts.contains(card.rank)) {
+        rankCounts(card.rank) += 1
       } else {
-        rankCounts(card.rank.order) = 1
+        rankCounts(card.rank) = 1
       }
     }
 

@@ -50,7 +50,7 @@ class Card(private var _rank: Rank, private var _suit: Suit) {
    *
    * @param score The initial score to modify.
    * @param jokers The list of jokers to apply its effects.
-   * @return The final modified score after all joker effects.
+   * @return The final modified score after adding card's value and all joker effects.
    */
   def applyScore(score: Score, jokers: ArrayBuffer[Joker]): Score = {
     var resultScore = score.addChips(rank.value)

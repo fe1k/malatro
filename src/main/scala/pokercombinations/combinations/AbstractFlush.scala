@@ -30,7 +30,7 @@ abstract class AbstractFlush(
    * @return True if the cards form a flush, false otherwise.
    */
   def isFlush(cards: ArrayBuffer[Card]): Boolean = {
-    cards.map(_.suit.name).distinct.size == 1 && cards.size == 5
+    cards.map(_.suit).distinct.size == 1 && cards.size == 5
   }
 
   def isCombination(cards: ArrayBuffer[Card]): Boolean

@@ -23,5 +23,7 @@ abstract class AbstractRank(
     }
   }
 
+  override def hashCode(): Int = order.hashCode()
+
   def applyEffect(score: Score, j: Joker): Score
 }
