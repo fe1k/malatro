@@ -18,6 +18,6 @@ class GreedyJoker
   extends AbstractJoker("Played cards with Diamond suit give +3 Mult when scored") {
 
   override def applyEffectToSuit(diamond: Diamond, score: Score): Score = {
-    new Score(score.chips, score.mult + 3)
+    score.addMult(3)
   }
 }

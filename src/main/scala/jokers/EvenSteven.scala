@@ -18,22 +18,22 @@ class EvenSteven
   extends AbstractJoker("Played cards with even rank give +4 Mult when scored (10, 8, 6, 4, 2)") {
 
   override def applyEffectToRank(two: Two, score: Score): Score = {
-    new Score(score.chips, score.mult + 4)
+    score.addMult(4)
   }
 
   override def applyEffectToRank(four: Four, score: Score): Score = {
-    new Score(score.chips, score.mult + 4)
+    score.addMult(4)
   }
 
   override def applyEffectToRank(six: Six, score: Score): Score = {
-    new Score(score.chips, score.mult + 4)
+    score.addMult(4)
   }
 
   override def applyEffectToRank(eight: Eight, score: Score): Score = {
-    new Score(score.chips, score.mult + 4)
+    score.addMult(4)
   }
   
   override def applyEffectToRank(ten: Ten, score: Score): Score = {
-    new Score(score.chips, score.mult + 4)
+    score.addMult(4)
   }
 }

@@ -53,7 +53,7 @@ class Card(private var _rank: Rank, private var _suit: Suit) {
    * @return The final modified score after all joker effects.
    */
   def applyScore(score: Score, jokers: ArrayBuffer[Joker]): Score = {
-    var resultScore = new Score(score.chips + rank.value, score.mult)
+    var resultScore = score.addChips(rank.value)
 
     for (j <- jokers) {
       resultScore = suit.applyEffect(resultScore, j)

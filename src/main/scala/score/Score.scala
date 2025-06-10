@@ -23,12 +23,22 @@ class Score(private var _chips: Int, private var _mult: Int) {
   /** Getter for result (chips * mult) */
   def result: Int = _chips * _mult
 
-  /** Setter for chips */
-  def chips_=(newChips: Int): Unit = _chips = newChips
+  /** 
+   * Returns a new Score with added chips.
+   * 
+   * @param newChips Amount of chips to add
+   * @return New Score with updated chips
+   */
+  def addChips(newChips: Int): Score = new Score(chips + newChips, mult)
 
-  /** Setter for mult */
-  def mult_=(newMult: Int): Unit = _mult = newMult
-
+  /**
+   * Returns a new Score with added mult.
+   *
+   * @param newMult Amount of mult to add
+   * @return New Score with updated mult
+   */
+  def addMult(newMult: Int): Score = new Score(chips, mult + newMult)
+  
   /** Checks if two scores are equal (same chips and mult) */
   override def equals(obj: Any): Boolean = {
     if (obj.isInstanceOf[Score]){

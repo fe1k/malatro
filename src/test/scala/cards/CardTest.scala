@@ -79,6 +79,16 @@ class CardTest extends munit.FunSuite {
     assertEquals(aceOfClubs.suit, new Club)
     assertEquals(queenOfDiamonds.suit, new Diamond)
   }
+  
+  test("rank= - should set a new Rank correctly") {
+    aceOfClubs.rank = new Two
+    assertEquals(aceOfClubs.rank, new Two)
+  }
+  
+  test("suit= - should set a new Rank correctly") {
+    aceOfClubs.suit = new Diamond
+    assertEquals(aceOfClubs.suit, new Diamond)
+  }
 
   test("applyScore - should return same score with rank value added to chips when given an empty joker list") {
     assertEquals(aceOfClubs.applyScore(emptyScore, emptyJokerList), new Score(11, 0))

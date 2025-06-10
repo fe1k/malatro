@@ -18,10 +18,10 @@ class DeviousJoker
   extends AbstractJoker("+100 Chips if played hand contains a Straight") {
 
   override def applyEffectToCombination(straight: Straight, score: Score): Score = {
-    new Score(score.chips + 100, score.mult)
+    score.addChips(100)
   }
 
   override def applyEffectToCombination(straightFlush: StraightFlush, score: Score): Score = {
-    new Score(score.chips + 100, score.mult)
+    score.addChips(100)
   }
 }

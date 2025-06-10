@@ -30,6 +30,10 @@ class PokerCombinationTest extends FunSuite {
     assertEquals(combination.name, "Flush")
   }
   
+  test("baseScore - should return correct base score as Score") {
+    assertEquals(combination.baseScore, new Score(35, 4))
+  }
+
   test("equals - identical combinations should be equal") {
     assertEquals(combination, sameCombination)
   }

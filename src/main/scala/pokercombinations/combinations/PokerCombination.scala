@@ -17,7 +17,7 @@ trait PokerCombination {
 
   /** Gets the base score for this combination */
   def baseScore: Score
-
+  
   /**
    * Checks whether the given set of cards matches the combination.
    *

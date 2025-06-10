@@ -23,8 +23,8 @@ import scala.collection.mutable.ArrayBuffer
  * val played = hand.playCards(ArrayBuffer(0, 2))
  * }}}
  */
-class Hand (private val _cards: ArrayBuffer[Card],
-            private val _jokers: ArrayBuffer[Joker]) {
+class Hand (private var _cards: ArrayBuffer[Card],
+            private var _jokers: ArrayBuffer[Joker]) {
 
   /** Maximum capacity of cards allowed in hand. */
   private val _maxCards = 8
@@ -57,6 +57,10 @@ class Hand (private val _cards: ArrayBuffer[Card],
   /** Getter for discardCount */
   def discardCount: Int = _discardCount
 
+  /** Setter for cards */
+  def cards_=(newCards: ArrayBuffer[Card]): Unit = _cards = newCards
+  /** Setter for jokers */
+  def jokers_=(newJokers: ArrayBuffer[Joker]): Unit = _jokers = newJokers
   /** Setter for playCount */
   def playCount_=(newPlayCount: Int): Unit = _playCount = newPlayCount
   /** Setter for discardCount */

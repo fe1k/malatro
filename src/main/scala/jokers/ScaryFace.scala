@@ -18,14 +18,14 @@ class ScaryFace
   extends AbstractJoker("Played face cards give +30 Chips when scored") {
 
   override def applyEffectToRank(jack: Jack, score: Score): Score = {
-    new Score(score.chips + 30, score.mult)
+    score.addChips(30)
   }
 
   override def applyEffectToRank(queen: Queen, score: Score): Score = {
-    new Score(score.chips + 30, score.mult)
+    score.addChips(30)
   }
 
   override def applyEffectToRank(king: King, score: Score): Score = {
-    new Score(score.chips + 30, score.mult)
+    score.addChips(30)
   }
 }

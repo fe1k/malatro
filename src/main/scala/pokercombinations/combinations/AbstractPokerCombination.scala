@@ -17,13 +17,11 @@ import scala.collection.mutable.ArrayBuffer
  */
 abstract class AbstractPokerCombination(
                                          private val _name: String,
-                                         private var _baseScore: Score
+                                         private val _baseScore: Score
                                        ) extends PokerCombination {
   def name: String = _name
-1
+
   def baseScore: Score = _baseScore
-  
-  def baseScore_=(newBaseScore: Score): Unit = _baseScore = newBaseScore
   
   /** Checks if two combinations are equal (same name) */
   override def equals(obj: Any): Boolean = {

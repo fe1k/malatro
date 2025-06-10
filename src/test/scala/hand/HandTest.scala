@@ -90,14 +90,68 @@ class HandTest extends FunSuite {
     assertNotEquals(handWithAceAndDevious, null)
   }
 
-  test("getCards - should return correct cards collection") {
+  test("cards - should return correct cards collection") {
     assertEquals(handWithThreeCards.cards.size, 3)
     assert(handWithThreeCards.cards.contains(aceOfSpades))
   }
 
-  test("getJokers - should return correct jokers collection") {
+  test("jokers - should return correct jokers collection") {
     assertEquals(handWithAceAndDevious.jokers.size, 1)
     assert(handWithAceAndDevious.jokers.contains(deviousJoker))
+  }
+
+  test("maxCards - should return correct maximum capacity of cards as Int") {
+    assertEquals(handWithAceAndDevious.maxCards, 8)
+  }
+
+  test("maxJokers - should return correct maximum capacity of jokers as Int") {
+    assertEquals(handWithAceAndDevious.maxJokers, 2)
+  }
+
+  test("maxPlays - should return correct maximum capacity of plays as Int") {
+    assertEquals(handWithAceAndDevious.maxPlays, 3)
+  }
+
+  test("maxDiscards - should return correct maximum capacity of discards as Int") {
+    assertEquals(handWithAceAndDevious.maxDiscards, 3)
+  }
+
+  test("playCount - should be 0 if a combination hasn't been played") {
+    assertEquals(handWithAceAndDevious.playCount, 0)
+  }
+
+  test("playCount - should update if a combination is played") {
+    handWithAceAndDevious.playCards(ArrayBuffer[Int](0))
+    assertEquals(handWithAceAndDevious.playCount, 1)
+  }
+
+  test("discardCount - should be 0 if a discard hasn't been done") {
+    assertEquals(handWithAceAndDevious.discardCount, 0)
+  }
+
+  test("discardCount - should update if a discard is done") {
+    handWithAceAndDevious.discardCards(ArrayBuffer[Int](0))
+    assertEquals(handWithAceAndDevious.discardCount, 1)
+  }
+
+  test("cards= - should set a new ArrayBuffer of cards correctly") {
+    handWithAceAndDevious.cards = ArrayBuffer[Card](twoOfDiamonds)
+    assertEquals(handWithAceAndDevious.cards, ArrayBuffer[Card](new Card(new Two, new Diamond)))
+  }
+
+  test("jokers= - should set a new ArrayBuffer of jokers correctly") {
+    handWithAceAndDevious.jokers = ArrayBuffer[Joker](evenSteven)
+    assertEquals(handWithAceAndDevious.jokers, ArrayBuffer[Joker](new EvenSteven))
+  }
+
+  test("playCount= - should set a new play count (Int) correctly") {
+    handWithAceAndDevious.playCount = 1
+    assertEquals(handWithAceAndDevious.playCount, 1)
+  }
+
+  test("discardCount= - should set a new discard count (Int) correctly") {
+    handWithAceAndDevious.discardCount = 1
+    assertEquals(handWithAceAndDevious.discardCount, 1)
   }
 
   test("addCard - should add a card to the hand") {
