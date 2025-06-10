@@ -32,7 +32,7 @@
     def applyEffectToSuit(diamond: Diamond, score: Score): Score = score
     def applyEffectToSuit(heart: Heart, score: Score): Score = score
     def applyEffectToSuit(spade: Spade, score: Score): Score = score
-    
+
     def applyEffectToRank(ace: Ace, score: Score): Score = score
     def applyEffectToRank(two: Two, score: Score): Score = score
     def applyEffectToRank(three: Three, score: Score): Score = score
@@ -46,7 +46,7 @@
     def applyEffectToRank(jack: Jack, score: Score): Score = score
     def applyEffectToRank(queen: Queen, score: Score): Score = score
     def applyEffectToRank(king: King, score: Score): Score = score
-    
+
     def applyEffectToCombination(highCard: HighCard, score: Score): Score = score
     def applyEffectToCombination(pair: Pair, score: Score): Score = score
     def applyEffectToCombination(twoPair: TwoPair, score: Score): Score = score

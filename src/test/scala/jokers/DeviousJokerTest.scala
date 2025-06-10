@@ -1,48 +1,36 @@
 package jokers
 
-import cards.Card
-import cards.ranks._
-import cards.suits._
+import pokercombinations.combinations.{Flush, PokerCombination, Straight, StraightFlush}
 import score.Score
-import scala.collection.mutable.ArrayBuffer
 
 class DeviousJokerTest extends munit.FunSuite {
-  var joker: DeviousJoker = _
-  var straightCards: ArrayBuffer[Card] = _
-  var nonStraightCards: ArrayBuffer[Card] = _
-  var initialScore: Score = _
-  var result: Score = _
+  var deviousJoker: DeviousJoker = _
+
+  var straight: Straight = _
+  var straightFlush: StraightFlush = _
+  var flush: Flush = _
+
+  var emptyScore: Score = _
 
   override def beforeEach(context: BeforeEach): Unit = {
-    joker = new DeviousJoker
+    deviousJoker = new DeviousJoker
 
-    straightCards = ArrayBuffer(
-      new Card(new Ace, new Heart),
-      new Card(new Two, new Diamond),
-      new Card(new Three, new Spade),
-      new Card(new Four, new Club),
-      new Card(new Five, new Heart)
-    )
+    straight = new Straight
+    straightFlush = new StraightFlush
+    flush = new Flush
 
-    nonStraightCards = ArrayBuffer(
-      new Card(new Ace, new Diamond),
-      new Card(new Ace, new Heart),
-      new Card(new Two, new Spade)
-    )
-  }
-  /**
-
-  test("applyEffect - should add 100 chips when played cards form straight") {
-    initialScore = Score(30, 4)
-    result = joker.applyEffect(straightCards, initialScore)
-    assertEquals(result.chips, 130)
-    assertEquals(result.mult, 4)
+    emptyScore = new Score(0, 0)
   }
 
-  test("applyEffect - should not modify score when played cards do not form straight") {
-    initialScore = Score(30, 4)
-    result = joker.applyEffect(nonStraightCards, initialScore)
-    assertEquals(result, initialScore)
+  test("applyEffectToCombination - should return a modified Score with +100 chips when played hand is Straight") {
+    assertEquals(deviousJoker.applyEffectToCombination(straight, emptyScore), new Score(100, 0))
   }
-*/ 
+
+  test("applyEffectToCombination - should return a modified Score with +100 chips when played hand is StraightFlush") {
+    assertEquals(deviousJoker.applyEffectToCombination(straightFlush, emptyScore), new Score(100, 0))
+  }
+
+  test("applyEffectToCombination - should return an unmodified Score when combination doesn't contain a Straight") {
+    assertEquals(deviousJoker.applyEffectToCombination(flush, emptyScore), new Score(0, 0))
+  }
 }
