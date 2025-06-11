@@ -12,7 +12,7 @@ package score
  *            val total = highScore.getResult
  * }}}
  */
-class Score(private var _chips: Int, private var _mult: Int) {
+class Score(private val _chips: Int, private val _mult: Int) {
 
   /** Getter for chips */
   def chips: Int = _chips
