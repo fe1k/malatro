@@ -1,6 +1,7 @@
 package pokercombinations.combinations
 
 import cards.Card
+import cards.ranks.Rank
 import jokers.Joker
 import score.Score
 
@@ -31,4 +32,36 @@ class TwoPair extends AbstractGroup(
   }
 
   def applyEffect(score: Score, j: Joker): Score = j.applyEffectToCombination(this, score)
+
+  def getRelevantCards(cards: ArrayBuffer[Card]): (ArrayBuffer[Card], ArrayBuffer[Card]) = {
+    val relevantCards = new ArrayBuffer[Card]()
+    val extraCards = new ArrayBuffer[Card]()
+    val pairRanks = new ArrayBuffer[Rank]()
+    
+    for (i <- 0 until cards.size) {
+      for (j <- i + 1 until cards.size) {
+        if (cards(i).rank == cards(j).rank && !pairRanks.contains(cards(i).rank)) {
+          pairRanks += cards(i).rank
+        }
+      }
+    }
+    
+    for (rank <- pairRanks) {
+      var count = 0
+      for (card <- cards) {
+        if (card.rank == rank && count < 2) {
+          relevantCards += card
+          count += 1
+        }
+      }
+    }
+    
+    for (card <- cards) {
+      if (!relevantCards.contains(card)) {
+        extraCards += card
+      }
+    }
+
+    (relevantCards, extraCards)
+  }
 }

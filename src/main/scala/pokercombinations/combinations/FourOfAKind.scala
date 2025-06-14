@@ -1,6 +1,7 @@
 package pokercombinations.combinations
 
 import cards.Card
+import cards.ranks.Rank
 import jokers.Joker
 import score.Score
 
@@ -31,4 +32,30 @@ class FourOfAKind extends AbstractGroup(
   }
 
   def applyEffect(score: Score, j: Joker): Score = j.applyEffectToCombination(this, score)
+
+  def getRelevantCards(cards: ArrayBuffer[Card]): (ArrayBuffer[Card], ArrayBuffer[Card]) = {
+    val relevantCards = new ArrayBuffer[Card]()
+    val extraCards = new ArrayBuffer[Card]()
+    var fourRank: Rank = null
+
+    for (i <- 0 until cards.size) {
+      var count = 0
+      for (card <- cards) {
+        if (cards(i).rank == card.rank) {
+          count += 1
+        }
+      }
+      if (count >= 4) fourRank = cards(i).rank
+    }
+
+    for (card <- cards) {
+      if (card.rank == fourRank && relevantCards.size < 4) {
+        relevantCards += card
+      } else {
+        extraCards += card
+      }
+    }
+
+    (relevantCards, extraCards)
+  }
 }

@@ -33,4 +33,8 @@ class Flush extends AbstractFlush(
   }
 
   def applyEffect(score: Score, j: Joker): Score = j.applyEffectToCombination(this, score)
+
+  def getRelevantCards(cards: ArrayBuffer[Card]): (ArrayBuffer[Card], ArrayBuffer[Card]) = {
+    (cards.clone(), new ArrayBuffer[Card]())
+  }
 }

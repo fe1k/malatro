@@ -60,4 +60,6 @@ abstract class AbstractStraight(
   def isCombination(cards: ArrayBuffer[Card]): Boolean
 
   def applyEffect(score: Score, j: Joker): Score
+
+  def getRelevantCards(cards:ArrayBuffer[Card]): (ArrayBuffer[Card], ArrayBuffer[Card])
 }

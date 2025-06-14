@@ -30,4 +30,24 @@ class HighCard extends AbstractPokerCombination(
   }
 
   def applyEffect(score: Score, j: Joker): Score = j.applyEffectToCombination(this, score)
+
+  def getRelevantCards(cards:ArrayBuffer[Card]): (ArrayBuffer[Card], ArrayBuffer[Card]) = {
+    if (cards.isEmpty) return (ArrayBuffer(), ArrayBuffer())
+
+    var highestCard = cards(0)
+    val relevantCards = ArrayBuffer[Card]()
+    val extraCards = ArrayBuffer[Card]()
+
+    for (i <- 1 until cards.size) {
+      if (cards(i).rank.value > highestCard.rank.value) {
+        extraCards += highestCard
+        highestCard = cards(i)
+      } else {
+        extraCards += cards(i)
+      }
+    }
+    relevantCards += highestCard
+    
+    (relevantCards, extraCards)
+  }
 }

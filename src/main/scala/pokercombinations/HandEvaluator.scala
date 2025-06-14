@@ -5,7 +5,7 @@ import pokercombinations.combinations._
 
 import scala.collection.mutable.ArrayBuffer
 
-/** Evaluates the given cards according to standard poker combinations.
+/** Object that evaluates given cards according to standard poker combinations.
  *
  * Contains the complete poker hand hierarchy and evaluates a given set of cards
  * against all possible combinations in order of descending value (from strongest
@@ -22,7 +22,6 @@ import scala.collection.mutable.ArrayBuffer
  * 8. Pair
  * 9. High Card (always matches if no other combination is found)
  */
-
 object HandEvaluator {
 
   /** Ordered list of all poker combinations from strongest to weakest. */

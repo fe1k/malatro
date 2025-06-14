@@ -34,4 +34,13 @@ trait PokerCombination {
    * @return Score with combination-specific modifications applied
    */
   def applyEffect(score: Score, j: Joker): Score
+
+
+  /**
+   * Returns the set of relevant cards (those that produce the combination)
+   *
+   * @param cards Set of cards that produces the combination
+   * @return Tuple with the form (relevantCards, extraCards)
+   */
+  def getRelevantCards(cards:ArrayBuffer[Card]): (ArrayBuffer[Card], ArrayBuffer[Card])
 }
