@@ -30,10 +30,11 @@ object ScoreCalculator {
    */
   def calculateScore(cards: ArrayBuffer[Card], jokers: ArrayBuffer[Joker]): Score = {
     val combination = HandEvaluator.evaluate(cards)
-
     var score = combination.baseScore
 
-    cards.foreach(card => score = card.applyScore(score, jokers))
+    val (relevantCards, extraCards) = combination.getRelevantCards(cards)
+
+    relevantCards.foreach(card => score = card.applyScore(score, jokers))
     jokers.foreach(joker => score = combination.applyEffect(score, joker))
 
     score
