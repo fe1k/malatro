@@ -8,7 +8,6 @@ import pokercombinations.combinations.{Flush, Straight, StraightFlush}
 import score.ScoreCalculator.calculateScore
 
 import scala.collection.mutable.ArrayBuffer
-import munit.FunSuite
 
 class ScoreCalculatorTest extends munit.FunSuite {
   var highCardHand: ArrayBuffer[Card] = _
