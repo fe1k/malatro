@@ -11,12 +11,11 @@ Its main purpose is to serve as an educational tool, teaching foundational progr
 
 ## For Students
 
-### About EP5
+### About EP6
 
-I couldn't figure out how to add the image to the README file, so for now you can see it in this link:
+I was very short in time due to tests on other subjects, but I implemented the very basics of the game controller using the State and Observer patterns. Here's the state diagram that may (and probably will) change in the future:
 
-https://drive.google.com/file/d/1tE3SZaMXEeU_k4djCq-qZfq9d1mXdWXn/view?usp=sharing
-
+<img src="state-diagram.png">
 
 <div style="text-align:center;">
     <img src="https://i.creativecommons.org/l/by/4.0/88x31.png" alt="Creative Commons License">
