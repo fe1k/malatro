@@ -1,0 +1,56 @@
+package controller.states
+
+import controller.GameController
+import controller.states.exceptions.{InvalidActionException, InvalidTransitionException}
+
+abstract class GameState(protected val context: GameController) extends State {
+  context.setState(this)
+
+  def toSelectBlindState(): Unit = {
+    transitionError("toSelectBlindState")
+  }
+
+  def toDealHandState(): Unit = {
+    transitionError("toDealHandState")
+  }
+
+  def toSelectCardsState(): Unit = {
+    transitionError("toSelectCardsState")
+  }
+
+  def toSelectActionState(): Unit = {
+    transitionError("toSelectActionState")
+  }
+
+  def toCalculateScoreState(): Unit = {
+    transitionError("toCalculateScoreState")
+  }
+
+  def toDiscardCardsState(): Unit = {
+    transitionError("toDiscardCardsState")
+  }
+
+  def playCards(): Unit = {
+    actionError("playCards")
+  }
+
+  def discardCards(): Unit = {
+    actionError("discardCards")
+  }
+
+  def drawCards(): Unit = {
+    actionError("drawCards")
+  }
+
+  private def transitionError(targetState: String): Unit =  {
+    throw new InvalidTransitionException(
+      s"Cannot transition from ${getClass.getSimpleName} to $targetState"
+    )
+  }
+
+  private def actionError(targetAction: String): Unit = {
+    throw new InvalidActionException(
+      s"Cannot do $targetAction in ${getClass.getSimpleName }"
+    )
+  }
+}
