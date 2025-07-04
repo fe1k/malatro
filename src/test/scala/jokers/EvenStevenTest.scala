@@ -1,6 +1,6 @@
 package jokers
 
-import cards.ranks._
+import deck.cards.ranks.{Ace, Two}
 import score.Score
 
 class EvenStevenTest extends munit.FunSuite {

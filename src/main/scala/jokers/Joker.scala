@@ -1,8 +1,8 @@
 package jokers
 
-import cards.Card
-import cards.ranks.{Ace, Eight, Five, Four, Jack, King, Nine, Queen, Seven, Six, Ten, Three, Two}
-import cards.suits.{Club, Diamond, Heart, Spade, Suit}
+import deck.cards.Card
+import deck.cards.ranks.{Ace, Eight, Five, Four, Jack, King, Nine, Queen, Seven, Six, Ten, Three, Two}
+import deck.cards.suits.{Club, Diamond, Heart, Spade, Suit}
 import pokercombinations.combinations.{Flush, FourOfAKind, FullHouse, HighCard, Pair, PokerCombination, Straight, StraightFlush, ThreeOfAKind, TwoPair}
 import score.Score
 

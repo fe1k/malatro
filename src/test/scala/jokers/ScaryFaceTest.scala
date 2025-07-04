@@ -1,6 +1,6 @@
 package jokers
 
-import cards.ranks._
+import deck.cards.ranks.{King, Ten}
 import score.Score
 
 class ScaryFaceTest extends munit.FunSuite {

@@ -1,8 +1,8 @@
 package controller
 
 import controller.observer.Observer
-import controller.states.{SelectBlind, State}
-
+import controller.states.State
+/
 abstract class GameController extends Observer {
   private val player: Player = new Player
   player.registerObserver(this)
@@ -49,3 +49,4 @@ abstract class GameController extends Observer {
     state = new GameOver(this)
   }
 }
+

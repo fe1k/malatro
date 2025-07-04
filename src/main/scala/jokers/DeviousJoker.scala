@@ -1,6 +1,6 @@
 package jokers
 
-import cards.Card
+import deck.cards.Card
 import pokercombinations.combinations.{FourOfAKind, Straight, StraightFlush}
 import score.Score
 

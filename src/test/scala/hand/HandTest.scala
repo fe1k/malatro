@@ -1,8 +1,8 @@
 package hand
 
-import cards.Card
-import cards.ranks.{Ace, Four, King, Three, Two}
-import cards.suits.{Club, Diamond, Heart, Spade}
+import deck.cards.Card
+import deck.cards.ranks.{Ace, Four, King, Three, Two}
+import deck.cards.suits.{Club, Diamond, Heart, Spade}
 import jokers.{DeviousJoker, EvenSteven, Joker}
 import munit.FunSuite
 

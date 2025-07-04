@@ -1,6 +1,6 @@
 package jokers
 
-import cards.suits._
+import deck.cards.suits.{Club, Diamond}
 import score.Score
 
 class GreedyJokerTest extends munit.FunSuite {

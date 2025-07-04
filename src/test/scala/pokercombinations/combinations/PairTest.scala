@@ -1,8 +1,8 @@
 package pokercombinations.combinations
 
-import cards.Card
-import cards.ranks.*
-import cards.suits.{Club, Diamond, Heart, Spade}
+import deck.cards.Card
+import deck.cards.ranks.{Ace, Eight, Jack, King, Nine, Queen}
+import deck.cards.suits.{Club, Diamond, Heart, Spade}
 import jokers.{DeviousJoker, Joker}
 import score.Score
 

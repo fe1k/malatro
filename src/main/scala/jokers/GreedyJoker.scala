@@ -1,7 +1,7 @@
 package jokers
 
-import cards.Card
-import cards.suits.{Diamond, Suit}
+import deck.cards.Card
+import deck.cards.suits.{Diamond, Suit}
 import score.Score
 
 import scala.collection.mutable.ArrayBuffer

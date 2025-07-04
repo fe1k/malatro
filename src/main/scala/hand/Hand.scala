@@ -1,6 +1,6 @@
 package hand
 
-import cards.Card
+import deck.cards.Card
 import hand.exceptions.*
 import jokers.Joker
 import score.Score

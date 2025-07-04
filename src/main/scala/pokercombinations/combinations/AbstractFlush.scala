@@ -1,6 +1,6 @@
 package pokercombinations.combinations
 
-import cards.Card
+import deck.cards.Card
 import jokers.Joker
 import score.Score
 

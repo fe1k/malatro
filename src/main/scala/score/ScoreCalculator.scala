@@ -1,6 +1,6 @@
 package score
 
-import cards.Card
+import deck.cards.Card
 import jokers.Joker
 import pokercombinations.HandEvaluator
 

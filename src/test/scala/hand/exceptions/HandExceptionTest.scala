@@ -1,8 +1,8 @@
 package hand.exceptions
 
-import cards.Card
-import cards.ranks.{Ace, Two}
-import cards.suits.{Diamond, Spade}
+import deck.cards.Card
+import deck.cards.ranks.{Ace, Two}
+import deck.cards.suits.{Diamond, Spade}
 import hand.Hand
 import hand.exceptions.*
 import jokers.{EvenSteven, Joker}

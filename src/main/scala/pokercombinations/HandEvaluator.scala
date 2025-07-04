@@ -1,6 +1,6 @@
 package pokercombinations
 
-import cards.Card
+import deck.cards.Card
 import pokercombinations.combinations._
 
 import scala.collection.mutable.ArrayBuffer

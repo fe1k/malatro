@@ -1,7 +1,7 @@
 package jokers
 
-import cards.Card
-import cards.ranks.{Ace, Eight, Four, Rank, Six, Ten, Two}
+import deck.cards.Card
+import deck.cards.ranks.{Ace, Eight, Four, Rank, Six, Ten, Two}
 import score.Score
 
 import scala.collection.mutable.ArrayBuffer

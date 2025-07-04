@@ -1,8 +1,8 @@
 package score
 
-import cards.Card
-import cards.ranks.*
-import cards.suits.*
+import deck.cards.Card
+import deck.cards.ranks.{Ace, Eight, Four, Jack, King, Nine, Queen, Seven, Six, Ten, Three, Two}
+import deck.cards.suits.{Club, Diamond, Heart, Spade}
 import jokers.{DeviousJoker, GreedyJoker, Joker}
 import pokercombinations.combinations.{Flush, Straight, StraightFlush}
 import score.ScoreCalculator.calculateScore
