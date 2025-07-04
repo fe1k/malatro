@@ -3,7 +3,7 @@ package controller
 import controller.observer.Observer
 import controller.states.{SelectBlind, State}
 
-class GameController extends Observer {
+abstract class GameController extends Observer {
   private val player: Player = new Player
   player.registerObserver(this)
 
@@ -32,7 +32,7 @@ class GameController extends Observer {
   def toDiscardCardsState(): Unit = {
     state.toDiscardCardsState()
   }
-
+  
   def playCards(): Unit = {
     state.playCards(player)
   }

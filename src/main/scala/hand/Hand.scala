@@ -41,9 +41,9 @@ class Hand (private var _cards: ArrayBuffer[Card],
   private var _discardCount = 0
 
   /** Getter for cards */
-  def cards: ArrayBuffer[Card] = _cards
+  def cards: ArrayBuffer[Card] = _cards.clone()
   /** Getter for jokers */
-  def jokers: ArrayBuffer[Joker] =_jokers
+  def jokers: ArrayBuffer[Joker] =_jokers.clone()
   /** Getter for maxCards */
   def maxCards: Int = _maxCards
   /** Getter for maxJokers */
@@ -81,8 +81,8 @@ class Hand (private var _cards: ArrayBuffer[Card],
    * @param card The card to be added
    */
   def addCard(card: Card): Unit = {
-    if (cards.size >= maxCards) throw new MaxCardsExceededException
-    cards += card
+    if (_cards.size >= maxCards) throw new MaxCardsExceededException
+    _cards += card
   }
 
   /** Removes a card from the hand by index.
@@ -90,8 +90,8 @@ class Hand (private var _cards: ArrayBuffer[Card],
    * @param index Position of the card to be removed
    */
   def removeCard(index: Int): Card = {
-    if (index < 0 || index >= cards.size) throw new InvalidCardIndexException
-    cards.remove(index)
+    if (index < 0 || index >= _cards.size) throw new InvalidCardIndexException
+    _cards.remove(index)
   }
 
   /** Adds a joker to the hand.
@@ -99,8 +99,8 @@ class Hand (private var _cards: ArrayBuffer[Card],
    * @param joker The joker to be added.
    */
   def addJoker(joker: Joker): Unit = {
-    if (jokers.size >= maxJokers) throw new MaxJokersExceededException
-    jokers += joker
+    if (_jokers.size >= maxJokers) throw new MaxJokersExceededException
+    _jokers += joker
   }
 
   /** Removes the joker at the given index from the hand.
@@ -108,8 +108,8 @@ class Hand (private var _cards: ArrayBuffer[Card],
    * @param index The index of the joker to be removed.
    */
   def removeJoker(index: Int): Unit = {
-    if (index < 0 || index >= jokers.size) throw new InvalidJokerIndexException
-    jokers.remove(index)
+    if (index < 0 || index >= _jokers.size) throw new InvalidJokerIndexException
+    _jokers.remove(index)
   }
 
   /** Extracts (removes from hand and returns) the cards at the specified indexes from
