@@ -46,13 +46,13 @@ abstract class AbstractGameState(protected val context: GameController) extends 
     actionError("drawCards")
   }
 
-  private def transitionError(targetState: String): Unit = {
+  protected def transitionError(targetState: String): Unit = {
     throw new InvalidTransitionException(
       s"Cannot transition from ${getClass.getSimpleName} to $targetState"
     )
   }
 
-  private def actionError(targetAction: String): Unit = {
+  protected def actionError(targetAction: String): Unit = {
     throw new InvalidActionException(
       s"Cannot do $targetAction in ${getClass.getSimpleName}"
     )

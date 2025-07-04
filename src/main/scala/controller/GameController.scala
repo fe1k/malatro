@@ -2,7 +2,7 @@ package controller
 
 import controller.observer.Observer
 import controller.states.State
-/
+
 abstract class GameController extends Observer {
   private val player: Player = new Player
   player.registerObserver(this)
@@ -25,8 +25,8 @@ abstract class GameController extends Observer {
     state.toSelectCardsState()
   }
 
-  def toCalculateScoreState(): Unit = {
-    state.toCalculateScoreState()
+  def toPlayCardsState(): Unit = {
+    state.toPlayCardsState()
   }
 
   def toDiscardCardsState(): Unit = {
@@ -46,7 +46,7 @@ abstract class GameController extends Observer {
   }
 
   def update(): Unit = {
-    state = new GameOver(this)
+    state = new GameOverState(this)
   }
 }
 
