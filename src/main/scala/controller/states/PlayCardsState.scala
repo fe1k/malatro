@@ -1,5 +1,6 @@
 package controller.states
 
+import controller.GameController
 import score.ScoreCalculator
 
 class PlayCardsState(context: GameController) extends AbstractGameState(context) {
@@ -15,7 +16,7 @@ class PlayCardsState(context: GameController) extends AbstractGameState(context)
     
     if (context.accumulatedScore.result >= context.blindTarget) {
       // Rest some context values before setting new state
-      context.setState(new SelectBlindStates(context))
+      context.setState(new SelectBlindState(context))
     } else if (context.playerHand.playCount >= context.playerHand.maxPlays) {
       context.setState(new GameOverState(context))
     } else {

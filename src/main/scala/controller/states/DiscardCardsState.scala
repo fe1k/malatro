@@ -1,5 +1,7 @@
 package controller.states
 
+import controller.GameController
+
 class DiscardCardsState(context: GameController) extends AbstractGameState(context) {
 
   override def drawCards(): Unit = {

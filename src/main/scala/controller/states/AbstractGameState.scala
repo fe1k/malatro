@@ -1,5 +1,5 @@
 package controller.states
-/
+
 import controller.GameController
 import controller.states.exceptions.{InvalidActionException, InvalidTransitionException}
 
