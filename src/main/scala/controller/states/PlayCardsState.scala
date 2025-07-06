@@ -10,12 +10,11 @@ class PlayCardsState(context: GameController) extends AbstractGameState(context)
     
     val playedCards = context.playerHand.playCards(indexesToPlay)
     
-    val score = ScoreCalculator.calculateScore(playedCards, context.playerHand.jokers)
+    val score = ScoreCalculator.calculateScore(playedCards, context.playerJokers)
     
     context.accumulatedScore = context.accumulatedScore.addChips(score.chips).addMult(score.mult)
     
     if (context.accumulatedScore.result >= context.blindTarget) {
-      // Rest some context values before setting new state
       context.setState(new SelectBlindState(context))
     } else if (context.playerHand.playCount >= context.playerHand.maxPlays) {
       context.setState(new GameOverState(context))

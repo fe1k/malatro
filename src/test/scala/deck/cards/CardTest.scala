@@ -1,7 +1,7 @@
 package deck.cards
 
-import cards.ranks.*
-import cards.suits.*
+import deck.cards.ranks.*
+import deck.cards.suits.*
 import deck.cards.Card
 import deck.cards.ranks.{Ace, King, Queen, Two}
 import deck.cards.suits.{Club, Diamond, Heart, Spade}
