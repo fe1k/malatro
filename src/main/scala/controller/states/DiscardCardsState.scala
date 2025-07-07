@@ -14,6 +14,10 @@ class DiscardCardsState(context: GameController) extends AbstractGameState(conte
   override def toSelectActionState(): Unit = {
     context.setState(new SelectActionState(context))
   }
+  
+  override def toSelectCardsState(): Unit = {
+    context.setState(new SelectCardsState(context))
+  }
 
   override def toDealHandState(): Unit = {
     context.setState(new DealHandState(context))

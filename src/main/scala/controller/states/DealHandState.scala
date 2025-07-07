@@ -52,13 +52,13 @@ class DealHandState(context: GameController) extends AbstractGameState(context) 
         val jokerPool = context.jokerPool
         val jokersToDraw = context.seed.between(1, 3)
         val selectedJokers = context.seed.shuffle(jokerPool).take(jokersToDraw)
-        context.playerJokers = selectedJokers.clone()
+        selectedJokers.foreach(context.playerHand.addJoker)
         context.firstDealInRound = false
       }
       
       val missing = context.playerHand.maxCards - context.playerCards.size
       val drawn = context.deck.drawCards(missing)
-      context.playerCards = context.playerCards ++ drawn
+      drawn.foreach(context.playerHand.addCard)
       
       this.toSelectCardsState()
     } catch {
@@ -66,6 +66,7 @@ class DealHandState(context: GameController) extends AbstractGameState(context) 
         context.playerHand = new Hand(ArrayBuffer[Card](), ArrayBuffer[Joker]())
         context.firstDealInRound = true
         this.toDealHandState()
+
       case e: MaxCardsExceededException =>
         context.playerCards = ArrayBuffer[Card]()
         this.toDealHandState()

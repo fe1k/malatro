@@ -14,6 +14,7 @@ import scala.util.Random
 class GameController(s: Long) extends Observer {
 
   private val _player: Player = new Player()
+  _player.registerObserver(this)
   private val _seed: Random = new Random(s)
   private val _jokerPool: ArrayBuffer[Joker] = ArrayBuffer(new DeviousJoker, new EvenSteven,
     new GreedyJoker, new ScaryFace)

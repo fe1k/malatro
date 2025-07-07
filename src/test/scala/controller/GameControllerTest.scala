@@ -134,19 +134,19 @@ class GameControllerTest extends FunSuite {
     }
   }
 
-  test("playCards - should delegate to current state") {
+  test("play - should delegate to current state") {
     intercept[InvalidActionException] {
       controller.play()
     }
   }
 
-  test("discardCards - should delegate to current state") {
+  test("discard - should delegate to current state") {
     intercept[InvalidActionException] {
       controller.discard()
     }
   }
 
-  test("drawCards - should delegate to current state") {
+  test("deal - should delegate to current state") {
     intercept[InvalidActionException] {
       controller.deal()
     }

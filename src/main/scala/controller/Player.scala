@@ -1,8 +1,10 @@
   package controller
 
+  import controller.exceptions.GameOverException
   import controller.observer.{Observer, Subject}
   import deck.cards.Card
   import hand.Hand
+  import hand.exceptions.MaxPlayCountExceededException
   import jokers.Joker
   import score.{Score, ScoreCalculator}
 
@@ -42,6 +44,7 @@
 
       if (_accumulatedScore.result < _blindTarget && _hand.playCount >= _hand.maxPlays) {
         notifyObserver()
+        throw new GameOverException("GameOver")
       }
 
       played

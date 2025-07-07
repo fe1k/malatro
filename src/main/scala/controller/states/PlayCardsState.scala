@@ -1,6 +1,7 @@
 package controller.states
 
 import controller.GameController
+import controller.exceptions.GameOverException
 import hand.exceptions.MaxPlayCountExceededException
 
 /** Represents the game state where played cards are evaluated against the blind target.
@@ -51,6 +52,7 @@ class PlayCardsState(context: GameController) extends AbstractGameState(context)
       }
 
     } catch {
+      case gameOver: GameOverException => 
       case e: MaxPlayCountExceededException => context.player.notifyObserver()
       case _ => this.toSelectCardsState()
     }
