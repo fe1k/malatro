@@ -1,25 +1,59 @@
 package controller.states
 
 import controller.GameController
-import score.ScoreCalculator
+import hand.exceptions.MaxPlayCountExceededException
 
+/** Represents the game state where played cards are evaluated against the blind target.
+ *
+ * This state handles the core gameplay mechanic of comparing the player's accumulated score
+ * against the current blind target. Depending on the outcome, it either:
+ * 1. Advances to selecting a new blind (if target was met)
+ * 2. Deals a new hand (if target wasn't met)
+ *
+ * @constructor Creates a new PlayCardsState with the specified game controller.
+ * @param context The game controller containing game state and scoring information.
+ */
 class PlayCardsState(context: GameController) extends AbstractGameState(context) {
 
-  override def drawCards(): Unit = {
-    val indexesToPlay = context.selectedIndexes
-    
-    val playedCards = context.playerHand.playCards(indexesToPlay)
-    
-    val score = ScoreCalculator.calculateScore(playedCards, context.playerJokers)
-    
-    context.accumulatedScore = context.accumulatedScore.addChips(score.chips).addMult(score.mult)
-    
-    if (context.accumulatedScore.result >= context.blindTarget) {
-      context.setState(new SelectBlindState(context))
-    } else if (context.playerHand.playCount >= context.playerHand.maxPlays) {
-      context.setState(new GameOverState(context))
-    } else {
-      context.setState(new DealHandState(context))
+  override def toSelectBlindState(): Unit = {
+    context.setState(new SelectBlindState(context))
+  }
+
+  override def toDealHandState(): Unit = {
+    context.setState(new DealHandState(context))
+  }
+
+  override def toSelectCardsState(): Unit = {
+    context.setState(new SelectCardsState(context))
+  }
+  
+  /** Executes the card playing logic and determines next game state.
+   *
+   * The method:
+   * 1. Attempts to play the player's selected cards
+   * 2. Compares the resulting score against the blind target
+   * 3. Transitions to appropriate next state based on outcome
+   *
+   * Exception handling:
+   * - Notifies player on MaxPlayCountExceeded
+   * - Resets to card selection for other errors
+   *
+   * @note The blind target comparison uses accumulatedScore.result
+   */
+  override def play(): Unit = {
+    try {
+      val played = context.player.play()
+
+      if (context.accumulatedScore.result >= context.blindTarget) {
+        this.toSelectBlindState()
+      } else {
+        this.toDealHandState()
+      }
+
+    } catch {
+      case e: MaxPlayCountExceededException => context.player.notifyObserver()
+      case _ => this.toSelectCardsState()
     }
   }
+  
 }

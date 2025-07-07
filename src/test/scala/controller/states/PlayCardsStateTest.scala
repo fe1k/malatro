@@ -23,7 +23,7 @@ class PlayCardsStateTest extends FunSuite {
 
   test("drawCards - should transition to SelectBlindState when accumulated score reaches blind target") {
     controller.blindTarget = 1
-    state.drawCards()
+    state.play()
     assert(controller.state.isInstanceOf[SelectBlindState])
   }
 
@@ -38,14 +38,14 @@ class PlayCardsStateTest extends FunSuite {
 
     controller.selectedIndexes = ArrayBuffer(0)
     controller.playerHand.cards = ArrayBuffer(new Card(new Ace, new Spade))
-    state.drawCards()
+    state.play()
 
     assert(controller.state.isInstanceOf[GameOverState])
   }
 
   test("drawCards - should transition to DealHandState when plays remain and target not reached") {
     controller.blindTarget = 999999
-    state.drawCards()
+    state.play()
     assert(controller.state.isInstanceOf[DealHandState])
   }
 }

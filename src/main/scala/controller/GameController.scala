@@ -19,23 +19,21 @@ class GameController(s: Long) extends Observer {
     new GreedyJoker, new ScaryFace)
 
   private var _deck: Deck = new Deck(seed)
-  private var _blindTarget: Int = 0
-  private var _accumulatedScore: Score = new Score(0,0)
   private var _firstDealInRound: Boolean = true
   private var _state: State = new SelectBlindState(this)
 
   def player: Player = _player
   def seed: Random = _seed
   def deck: Deck = _deck
-  def blindTarget: Int = _blindTarget
-  def accumulatedScore: Score = _accumulatedScore
+  def blindTarget: Int = _player.blindTarget
+  def accumulatedScore: Score = _player.accumulatedScore
   def firstDealInRound: Boolean = _firstDealInRound
   def jokerPool: ArrayBuffer[Joker] = _jokerPool.clone()
   private[controller] def state: State = _state
   
   def deck_=(newDeck: Deck): Unit = _deck = newDeck
-  def blindTarget_=(newTarget: Int): Unit = _blindTarget = newTarget
-  def accumulatedScore_=(newScore: Score): Unit = _accumulatedScore = newScore
+  def blindTarget_=(newTarget: Int): Unit = _player.blindTarget = newTarget
+  def accumulatedScore_=(newScore: Score): Unit = _player.accumulatedScore = newScore
   def firstDealInRound_=(flag: Boolean): Unit = _firstDealInRound = flag
   
   
@@ -59,9 +57,9 @@ class GameController(s: Long) extends Observer {
   def toDiscardCardsState(): Unit = _state.toDiscardCardsState()
   def toGameOverState(): Unit = _state.toGameOverState()
 
-  def playCards(): Unit = _state.playCards()
-  def discardCards(): Unit = _state.discardCards()
-  def drawCards(): Unit = _state.drawCards()
+  def deal(): Unit = _state.deal()
+  def play(): Unit = _state.play()
+  def discard(): Unit = _state.discard()
 
   def update(): Unit = {
     setState(new GameOverState(this))

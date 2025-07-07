@@ -20,7 +20,7 @@ class DiscardCardsStateTest extends FunSuite {
   }
 
   test("drawCards - should transition to DealHandState when discards remain") {
-    state.drawCards()
+    state.deal()
     assert(controller.state.isInstanceOf[DealHandState])
   }
 
@@ -33,7 +33,7 @@ class DiscardCardsStateTest extends FunSuite {
     
     controller.selectedIndexes = ArrayBuffer(0)
     controller.playerHand.cards = ArrayBuffer(new Card(new Ace, new Spade))
-    state.drawCards()
+    state.deal()
     assert(controller.state.isInstanceOf[SelectActionState])
   }
 }

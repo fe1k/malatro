@@ -60,19 +60,19 @@ class StateTest extends FunSuite {
 
   test("playCards - should throw InvalidActionException") {
     intercept[InvalidActionException] {
-      dummyState.playCards()
+      dummyState.play()
     }
   }
 
   test("discardCards - should throw InvalidActionException") {
     intercept[InvalidActionException] {
-      dummyState.discardCards()
+      dummyState.discard()
     }
   }
 
   test("drawCards - should throw InvalidActionException") {
     intercept[InvalidActionException] {
-      dummyState.drawCards()
+      dummyState.deal()
     }
   }
 }
