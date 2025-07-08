@@ -66,4 +66,11 @@ class ThreeOfAKindTest extends munit.FunSuite {
   test("applyEffect - should return as unmodified Score when combination doesn't trigger joker's ability") {
     assertEquals(combination.applyEffect(emptyScore, deviousJoker), new Score(0, 0))
   }
+
+  test("getRelevantCards - should return exactly three matching cards") {
+    val (relevant, remaining) = combination.getRelevantCards(validThreeOfAKind)
+    assertEquals(relevant.size, 3)
+    assert(relevant.forall(_.rank == new Queen))
+    assertEquals(remaining.size, 2)
+  }
 }

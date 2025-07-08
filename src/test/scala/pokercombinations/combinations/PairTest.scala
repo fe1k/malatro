@@ -22,8 +22,8 @@ class PairTest extends munit.FunSuite {
   override def beforeEach(context: BeforeEach): Unit = {
     validPair = ArrayBuffer(
       new Card(new Ace, new Heart),
-      new Card(new Ace, new Diamond),
       new Card(new King, new Spade),
+      new Card(new Ace, new Diamond),
       new Card(new Queen, new Club),
       new Card(new Jack, new Heart)
     )
@@ -65,5 +65,14 @@ class PairTest extends munit.FunSuite {
 
   test("applyEffect - should return as unmodified Score when combination doesn't trigger joker's ability") {
     assertEquals(combination.applyEffect(emptyScore, deviousJoker), new Score(0, 0))
+  }
+
+  test("getRelevantCards - should extract correct pair and remaining cards") {
+    val (relevant, extra) = combination.getRelevantCards(validPair)
+
+    assertEquals(relevant.size, 2)
+    assert(relevant.forall(_.rank == new Ace))
+    assertEquals(extra.size, 3)
+    assert(extra.forall(_.rank != new Ace))
   }
 }

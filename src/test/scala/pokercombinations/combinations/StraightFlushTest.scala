@@ -92,4 +92,10 @@ class StraightFlushTest extends munit.FunSuite {
   test("applyEffect - should return a modified Score when combination triggers joker's ability") {
     assertEquals(combination.applyEffect(emptyScore, deviousJoker), new Score(100, 0))
   }
+
+  test("getRelevantCards - should return all cards and empty buffer") {
+    val (relevant, remaining) = combination.getRelevantCards(royalFlush)
+    assertEquals(relevant, royalFlush)
+    assert(remaining.isEmpty)
+  }
 }

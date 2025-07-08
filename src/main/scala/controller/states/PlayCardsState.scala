@@ -38,8 +38,6 @@ class PlayCardsState(context: GameController) extends AbstractGameState(context)
    * Exception handling:
    * - Notifies player on MaxPlayCountExceeded
    * - Resets to card selection for other errors
-   *
-   * @note The blind target comparison uses accumulatedScore.result
    */
   override def play(): Unit = {
     try {

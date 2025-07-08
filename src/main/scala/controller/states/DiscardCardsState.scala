@@ -36,7 +36,7 @@ class DiscardCardsState(context: GameController) extends AbstractGameState(conte
       context.player.discard()
       this.toDealHandState()
     } catch {
-      case _: MaxDiscardCountExceededException => this.toSelectActionState()
+      case e: MaxDiscardCountExceededException => this.toSelectActionState()
       case _ => this.toSelectCardsState()
     }
   }

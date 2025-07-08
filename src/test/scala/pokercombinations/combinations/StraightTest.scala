@@ -105,4 +105,10 @@ class StraightTest extends munit.FunSuite {
   test("applyEffect - should return a modified Score when combination triggers joker's ability") {
     assertEquals(combination.applyEffect(emptyScore, deviousJoker), new Score(100, 0))
   }
+
+  test("getRelevantCards - should return all cards as relevant and no extra cards") {
+    val (relevant, extra) = combination.getRelevantCards(normalStraight)
+    assertEquals(relevant, normalStraight)
+    assert(extra.isEmpty)
+  }
 }

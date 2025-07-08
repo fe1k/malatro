@@ -53,4 +53,13 @@ class FourOfAKindTest extends munit.FunSuite {
   test("applyEffect - should return as unmodified Score when combination doesn't trigger joker's ability") {
     assertEquals(combination.applyEffect(emptyScore, deviousJoker), new Score(0, 0))
   }
+
+  test("getRelevantCards - should extract 4 cards of same rank as relevant") {
+    val (relevant, extra) = combination.getRelevantCards(validFourOfAKind)
+
+    assertEquals(relevant.size, 4)
+    assert(relevant.forall(_.rank == new Ace))
+    assertEquals(extra.size, 1)
+    assertEquals(extra.head.rank, new King)
+  }
 }

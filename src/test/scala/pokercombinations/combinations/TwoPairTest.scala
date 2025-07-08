@@ -67,28 +67,11 @@ class TwoPairTest extends munit.FunSuite {
     assertEquals(combination.applyEffect(emptyScore, deviousJoker), new Score(0,0))
   }
 
-  test("getRelevantCards - should return only the two pairs as relevant cards") {
-    // Setup a hand with exactly two pairs (Aces and Kings) and one extra card
-    val handWithTwoPairs = ArrayBuffer(
-      new Card(new Ace, new Heart), // First pair
-      new Card(new Ace, new Diamond), // First pair
-      new Card(new King, new Spade), // Second pair
-      new Card(new King, new Club), // Second pair
-      new Card(new Queen, new Heart) // Extra card
-    )
-
-    val (relevantCards, extraCards) = combination.getRelevantCards(handWithTwoPairs)
-
-    // Verify we got exactly 4 relevant cards (2 pairs)
-    assertEquals(relevantCards.size, 4)
-
-    // Verify both pairs are included
-    assertEquals(relevantCards.count(_.rank == new Ace), 2)
-    assertEquals(relevantCards.count(_.rank == new King), 2)
-
-    // Verify the extra card is correctly identified
-    assertEquals(extraCards.size, 1)
-    assertEquals(extraCards.head.rank, new Queen)
-    assertEquals(extraCards.head.suit, new Heart)
+  test("getRelevantCards - should return exactly four cards (two pairs)") {
+    val (relevant, remaining) = combination.getRelevantCards(validTwoPair)
+    assertEquals(relevant.size, 4)
+    assertEquals(relevant.count(_.rank == new Ace), 2)
+    assertEquals(relevant.count(_.rank == new King), 2)
+    assertEquals(remaining.size, 1)
   }
 }

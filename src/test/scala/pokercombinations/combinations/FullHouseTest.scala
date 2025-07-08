@@ -68,4 +68,11 @@ class FullHouseTest extends munit.FunSuite {
   test("applyEffect - should return as unmodified Score when combination doesn't trigger joker's ability") {
     assertEquals(combination.applyEffect(emptyScore, deviousJoker), new Score(0, 0))
   }
+
+  test("getRelevantCards - should return all cards as relevant and none as extra") {
+    val (relevant, extra) = combination.getRelevantCards(validFullHouse)
+
+    assertEquals(relevant, validFullHouse)
+    assertEquals(extra.size, 0)
+  }
 }
