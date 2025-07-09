@@ -15,4 +15,6 @@ class Ace extends AbstractRank(
   override def secondaryOrder: Option[Int] = Some(_secondaryOrder)
 
   def applyEffect(score: Score, j: Joker): Score = j.applyEffectToRank(this, score)
+  
+  override def label = "A"
 }

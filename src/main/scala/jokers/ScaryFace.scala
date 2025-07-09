@@ -15,7 +15,8 @@ import scala.collection.mutable.ArrayBuffer
  * @constructor Creates a `ScaryFace` joker with a predefined description.
  */
 class ScaryFace
-  extends AbstractJoker("Played face cards give +30 Chips when scored") {
+  extends AbstractJoker("Played face cards give +30 Chips when scored", 
+                        "Scary Face") {
 
   override def applyEffectToRank(jack: Jack, score: Score): Score = {
     score.addChips(30)

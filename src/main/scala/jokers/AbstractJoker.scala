@@ -10,7 +10,7 @@
    * @constructor Creates a new Joker with the given description
    * @param _description Description of joker's ability
    */
-  abstract class AbstractJoker(protected val _description: String) extends Joker {
+  abstract class AbstractJoker(protected val _description: String, protected val _name: String) extends Joker {
 
     /** Getter for description */
     def description: String = _description
@@ -24,6 +24,8 @@
         false
       }
     }
+
+    override def toString: String = s"$_name: [$_description]"
 
     def applyEffectToSuit(club: Club, score: Score): Score = score
     def applyEffectToSuit(diamond: Diamond, score: Score): Score = score

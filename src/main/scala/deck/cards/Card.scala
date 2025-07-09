@@ -45,6 +45,8 @@ class Card(private var _rank: Rank, private var _suit: Suit) {
     31 * rank.hashCode() + suit.hashCode()
   }
 
+  override def toString: String = s"$rank$suit"
+
   /**
    * Applies score modifications based on this card's suit and rank,
    * using the provided list of jokers.

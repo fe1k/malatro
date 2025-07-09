@@ -15,7 +15,8 @@ import scala.collection.mutable.ArrayBuffer
  * @constructor Creates a `GreedyJoker` joker with a predefined description.
  */
 class GreedyJoker 
-  extends AbstractJoker("Played cards with Diamond suit give +3 Mult when scored") {
+  extends AbstractJoker("Played cards with Diamond suit give +3 Mult when scored", 
+                        "GreedyJoker") {
 
   override def applyEffectToSuit(diamond: Diamond, score: Score): Score = {
     score.addMult(3)

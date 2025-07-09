@@ -15,7 +15,8 @@ import scala.collection.mutable.ArrayBuffer
  * @constructor Creates a `DeviousJoker` with a predefined description.
  */
 class DeviousJoker 
-  extends AbstractJoker("+100 Chips if played hand contains a Straight") {
+  extends AbstractJoker("+100 Chips if played hand contains a Straight", 
+                        "Devious Joker") {
 
   override def applyEffectToCombination(straight: Straight, score: Score): Score = {
     score.addChips(100)

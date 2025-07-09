@@ -15,4 +15,6 @@ trait Suit {
    * @return Score with suit-specific modifications applied
    */
   def applyEffect(score: Score, j: Joker): Score
+
+  def symbol: String
 }

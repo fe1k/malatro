@@ -160,4 +160,12 @@ class Hand (private var _cards: ArrayBuffer[Card],
     discardCount += 1
     discarded
   }
+
+  def sortByRank(): Unit = {
+    _cards = _cards.sortBy(-_.rank.order)
+  }
+
+  def sortBySuit(): Unit = {
+    _cards = _cards.sortBy(_.suit.toString)
+  }
 }

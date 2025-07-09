@@ -30,7 +30,7 @@ class GameController(s: Long) extends Observer {
   def accumulatedScore: Score = _player.accumulatedScore
   def firstDealInRound: Boolean = _firstDealInRound
   def jokerPool: ArrayBuffer[Joker] = _jokerPool.clone()
-  private[controller] def state: State = _state
+  def state: State = _state
   
   def deck_=(newDeck: Deck): Unit = _deck = newDeck
   def blindTarget_=(newTarget: Int): Unit = _player.blindTarget = newTarget

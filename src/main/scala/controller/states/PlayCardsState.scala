@@ -3,6 +3,7 @@ package controller.states
 import controller.GameController
 import controller.exceptions.GameOverException
 import hand.exceptions.MaxPlayCountExceededException
+import score.Score
 
 /** Represents the game state where played cards are evaluated against the blind target.
  *
@@ -44,6 +45,7 @@ class PlayCardsState(context: GameController) extends AbstractGameState(context)
       val played = context.player.play()
 
       if (context.accumulatedScore.result >= context.blindTarget) {
+        context.accumulatedScore = new Score(0, 0)
         this.toSelectBlindState()
       } else {
         this.toDealHandState()

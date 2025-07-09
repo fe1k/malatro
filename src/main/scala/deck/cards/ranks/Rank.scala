@@ -43,4 +43,6 @@ trait Rank {
    * @return Score with rank-specific modifications applied
    */
   def applyEffect(score: Score, j: Joker): Score
+
+  def label: String
 }

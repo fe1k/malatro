@@ -15,7 +15,8 @@ import scala.collection.mutable.ArrayBuffer
  * @constructor Creates an `EvenSteven` joker with a predefined description.
  */
 class EvenSteven 
-  extends AbstractJoker("Played cards with even rank give +4 Mult when scored (10, 8, 6, 4, 2)") {
+  extends AbstractJoker("Played cards with even rank give +4 Mult when scored (10, 8, 6, 4, 2)", 
+                        "Even Steven") {
 
   override def applyEffectToRank(two: Two, score: Score): Score = {
     score.addMult(4)

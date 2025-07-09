@@ -13,4 +13,8 @@ abstract class AbstractSuit  (private val _name: String) extends Suit {
   }
 
   override def hashCode(): Int = _name.hashCode()
+
+  override def toString: String = symbol
+  
+  def symbol: String
 }

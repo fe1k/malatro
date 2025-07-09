@@ -6,5 +6,7 @@ import score.Score
 /** Represents the Diamond suit */
 class Diamond extends AbstractSuit("Diamond") {
   def applyEffect(score: Score, j: Joker): Score = j.applyEffectToSuit(this, score)
+
+  def symbol: String = "♦"
 }
 

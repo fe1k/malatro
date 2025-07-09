@@ -29,14 +29,14 @@ class Deck(random: Random) {
       new Eight, new Nine, new Ten, new Jack, new Queen, new King
     )
 
-    val deck: ArrayBuffer[Card] = ArrayBuffer[Card]()
+    var deck: ArrayBuffer[Card] = ArrayBuffer[Card]()
     for (suit <- suits) {
       for (rank <- ranks) {
         deck += new Card(rank, suit)
       }
     }
 
-    random.shuffle(deck)
+    deck = random.shuffle(deck)
     deck
   }
 
