@@ -52,47 +52,25 @@ Here's the state diagram that Malatro follows:
 
 #### 2. **Observer Pattern**
 
-The controller also implements the **Observer Pattern**. The `Player` class is a `Subject` and can notify observers when specific events occur (e.g., when the player loses the game). The `GameController` acts as an `Observer` and responds to those changes (such as transitioning to `GameOverState`).
-
-This pattern ensures a clean separation between the player's internal logic and the overall game flow.
-
+The controller also implements the **Observer Pattern**. The `Player` class is a `Subject` and can notify observers when the player loses the game. The `GameController` acts as an `Observer` and responds to the losing the game.
 
 ---
 
-### 🃏 deck
+### ♠️ Deck
 
-_Responsible for the creation, management, and randomization of standard playing cards._
-
----
-
-### ✋ hand
-
-_Manages the player's hand, including playing, discarding, and hand limits._
+A deck was added, and it's responsible for the creation, management and randomization of standard playing cards. Due to its random nature, a seed system was added to help testability.
 
 ---
 
-### 🃘 jokers
+### 🖥️  Some other observations 
 
-_Defines and implements the behavior of special jokers with powerful effects._
+1. I decided to catch all potential exceptions in the game controller, even though that for some exceptions it's impossible to be thrown (e.g. indexes exceptions). I decided to do this because I thought that it was a good practice. I think: "If it works today, we can't guarantee that it'll work tomorrow". Because of this, I had to do some _obscure_ things to tests this cases (I basically overrode things to force the exception throw).
 
----
 
-### ♠️ pokercombinations
+2. I also decided to catch exceptions in the UI. I think that it would be a better practice to create another object (or even use the same controller) to catch these, but I think it really works better if it's done directly on the UI.
 
-_Contains all poker combination definitions and logic (e.g., pair, flush, straight)._
 
----
-
-### 💰 score
-
-_Deals with score calculation, accumulation, and effects from combinations and jokers._
-
----
-
-### 🖥️ ui
-
-_Provides the user interface (CLI and graphical), and handles all user input/output._
-
+3. There's a detail in the game controller and player class. As we may see, every attribute's setter and getter of the player class can be accessed by the controller. One may ask, why would these attributes belong to the player class then? My reasoning is that all these are intrinsic to the player (meaning that these are things that are caused or used by the player) but to handle change in states or to print things in the UI, its way cleaner that the controller manages this.
 ---
 
 
