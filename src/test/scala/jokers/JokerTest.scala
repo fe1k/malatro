@@ -92,6 +92,11 @@ class JokerTest extends FunSuite {
   test("equals - instance should equal itself") {
     assertEquals(deviousJoker, deviousJoker)
   }
+
+  test("toString - should return name and description") {
+    assertEquals(deviousJoker.toString,
+      "Devious Joker: +100 Chips if played hand contains a Straight")
+  }
   
   test("description - should return the correct description as String") {
     assertEquals(deviousJoker.description,

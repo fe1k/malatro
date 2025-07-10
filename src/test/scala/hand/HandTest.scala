@@ -203,4 +203,19 @@ class HandTest extends FunSuite {
     val played = handWithThreeCards.playCards(ArrayBuffer(1))
     assertEquals(played, ArrayBuffer[Card](twoOfDiamonds))
   }
+
+  test("sortByRank - should sort cards descending by rank order") {
+    val hand = new Hand(ArrayBuffer(threeOfHearts, aceOfSpades, twoOfDiamonds), ArrayBuffer())
+    hand.sortByRank()
+    assertEquals(hand.cards.map(_.rank.order), ArrayBuffer(threeOfHearts.rank.order, twoOfDiamonds.rank.order, aceOfSpades.rank.order))
+  }
+
+  test("sortBySuit - should sort cards by suit then descending rank") {
+    val c1 = new Card(new Two, new Heart)
+    val c2 = new Card(new King, new Club)
+    val c3 = new Card(new Three, new Heart)
+    val hand = new Hand(ArrayBuffer(c1, c2, c3), ArrayBuffer())
+    hand.sortBySuit()
+    assertEquals(hand.cards, ArrayBuffer(c2, c3, c1))
+  }
 }

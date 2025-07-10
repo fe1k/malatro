@@ -8,11 +8,13 @@ import deck.cards.suits.Spade
 import hand.Hand
 import jokers.Joker
 import munit.FunSuite
+import score.Score
 
 import scala.collection.mutable.ArrayBuffer
 
 class PlayerTest extends FunSuite {
   var player: Player = _
+
 
   override def beforeEach(context: BeforeEach): Unit = {
     player = new Player()
@@ -38,6 +40,42 @@ class PlayerTest extends FunSuite {
     assertNotEquals(player.selectedIndexes, result)
   }
 
+  test("blindTarget - should get and set blindTarget correctly") {
+    val newTarget = 7
+    player.blindTarget = newTarget
+    assertEquals(player.blindTarget, newTarget)
+  }
+
+  test("accumulatedScore - should get and set accumulatedScore correctly") {
+    val newScore = 20
+    player.accumulatedScore = newScore
+    assertEquals(player.accumulatedScore, newScore)
+  }
+
+  test("completedBlinds - should get and set completedBlinds correctly") {
+    val newBlinds = 3
+    player.completedBlinds = newBlinds
+    assertEquals(player.completedBlinds, newBlinds)
+  }
+
+  test("highestScore - should get and set highestScore correctly") {
+    val newScore = new Score(50, 1)
+    player.highestScore = newScore
+    assertEquals(player.highestScore, newScore)
+  }
+
+  test("totalPlays - should get and set totalPlays correctly") {
+    val newPlays = 4
+    player.totalPlays = newPlays
+    assertEquals(player.totalPlays, newPlays)
+  }
+
+  test("totalDiscards - should get and set totalDiscards correctly") {
+    val newDiscards = 2
+    player.totalDiscards = newDiscards
+    assertEquals(player.totalDiscards, newDiscards)
+  }
+
   test("registerObserver and notifyObserver - should notify registered observers") {
     val observer = new GameController(42)
 
@@ -57,7 +95,17 @@ class PlayerTest extends FunSuite {
 
     assertEquals(played.size, 1)
     assert(played.contains(card))
-    assert(player.accumulatedScore.result > 0)
+    assert(player.accumulatedScore > 0)
+  }
+
+  test("play - should increment totalPlays") {
+    val card = new Card(new Ace, new Spade)
+    player.hand = new Hand(ArrayBuffer(card), ArrayBuffer())
+    player.selectedIndexes = ArrayBuffer(0)
+    player.blindTarget = 0
+    val beforePlays = player.totalPlays
+    player.play()
+    assertEquals(player.totalPlays, beforePlays + 1)
   }
 
   test("play - should throw GameOverException and notify observer when score is not reached after max plays") {
@@ -92,5 +140,14 @@ class PlayerTest extends FunSuite {
     val discarded = player.discard()
     assertEquals(discarded.size, 1)
     assert(discarded.head == card)
+  }
+
+  test("discard - should increment totalDiscards") {
+    val card = new Card(new Ace, new Spade)
+    player.hand = new Hand(ArrayBuffer(card), ArrayBuffer())
+    player.selectedIndexes = ArrayBuffer(0)
+    val beforeDiscards = player.totalDiscards
+    player.discard()
+    assertEquals(player.totalDiscards, beforeDiscards + 1)
   }
 }

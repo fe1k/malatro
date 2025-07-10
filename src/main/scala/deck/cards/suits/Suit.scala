@@ -16,5 +16,10 @@ trait Suit {
    */
   def applyEffect(score: Score, j: Joker): Score
 
+  /**
+   * Unicode symbol representing this suit for display.
+   *
+   * @return The string symbol of the suit
+   */
   def symbol: String
 }

@@ -41,8 +41,32 @@ class GameControllerTest extends FunSuite {
 
   test("accumulatedScore - should get and set accumulatedScore correctly") {
     val newScore = new Score(100, 2)
-    controller.accumulatedScore = newScore
-    assertEquals(controller.accumulatedScore, newScore)
+    controller.accumulatedScore = newScore.result
+    assertEquals(controller.accumulatedScore, newScore.result)
+  }
+
+  test("completedBlinds - should get and set completedBlinds correctly") {
+    val newBlinds = 5
+    controller.completedBlinds = newBlinds
+    assertEquals(controller.completedBlinds, newBlinds)
+  }
+
+  test("highestScore - should get and set highestScore correctly") {
+    val newScore = new Score(150, 2)
+    controller.highestScore = newScore
+    assertEquals(controller.highestScore, newScore)
+  }
+
+  test("totalPlays - should get and set totalPlays correctly") {
+    val newPlays = 12
+    controller.totalPlays = newPlays
+    assertEquals(controller.totalPlays, newPlays)
+  }
+
+  test("totalDiscards - should get and set totalDiscards correctly") {
+    val newDiscards = 4
+    controller.totalDiscards = newDiscards
+    assertEquals(controller.totalDiscards, newDiscards)
   }
 
   test("firstDealInRound - should get and set correctly") {

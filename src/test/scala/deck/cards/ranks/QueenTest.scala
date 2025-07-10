@@ -22,4 +22,8 @@ class QueenTest extends munit.FunSuite {
   test("applyEffect - should return a modified Score with +30 chips when rank triggers ScaryFace") {
     assertEquals(queen.applyEffect(emptyScore, scaryFace), new Score(30, 0))
   }
+
+  test("label - should have special label") {
+    assertEquals(queen.label, "Q")
+  }
 }

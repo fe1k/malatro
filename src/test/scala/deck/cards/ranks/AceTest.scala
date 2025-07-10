@@ -22,4 +22,8 @@ class AceTest extends munit.FunSuite {
   test("applyEffect - should return an unmodified Score when rank doesn't trigger Joker's ability") {
     assertEquals(ace.applyEffect(emptyScore, evenSteven), new Score(0, 0))
   }
+
+  test("label - should have special label") {
+    assertEquals(ace.label, "A")
+  }
 }

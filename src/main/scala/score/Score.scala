@@ -48,4 +48,8 @@ class Score(private val _chips: Int, private val _mult: Int) {
       false
     }
   }
+
+  override def toString: String = {
+    s"$_chips chips x $_mult mult = ${this.result}"
+  }
 }

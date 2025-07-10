@@ -21,4 +21,9 @@ class SelectActionStateTest extends FunSuite {
     state.toDiscardCardsState()
     assert(controller.state.isInstanceOf[DiscardCardsState])
   }
+
+  test("toSelectCardsState - should set state to SelectCardsState") {
+    state.toSelectCardsState()
+    assert(controller.state.isInstanceOf[SelectCardsState])
+  }
 }

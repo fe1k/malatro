@@ -7,5 +7,5 @@ import score.Score
 class Spade extends AbstractSuit("Spade") {
   def applyEffect(score: Score, j: Joker): Score = j.applyEffectToSuit(this, score)
 
-  def symbol: String = "♠"
+  def symbol: String = "♠\uFE0F"
 }

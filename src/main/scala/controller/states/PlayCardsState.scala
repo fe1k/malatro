@@ -44,8 +44,9 @@ class PlayCardsState(context: GameController) extends AbstractGameState(context)
     try {
       val played = context.player.play()
 
-      if (context.accumulatedScore.result >= context.blindTarget) {
-        context.accumulatedScore = new Score(0, 0)
+      if (context.accumulatedScore >= context.blindTarget) {
+        context.accumulatedScore = 0
+        context.firstDealInRound = true
         this.toSelectBlindState()
       } else {
         this.toDealHandState()

@@ -22,4 +22,8 @@ class KingTest extends munit.FunSuite {
   test("applyEffect - should return a modified Score with +30 chips when rank triggers ScaryFace") {
     assertEquals(king.applyEffect(emptyScore, scaryFace), new Score(30, 0))
   }
+
+  test("label - should have special label") {
+    assertEquals(king.label, "K")
+  }
 }

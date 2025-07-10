@@ -161,11 +161,13 @@ class Hand (private var _cards: ArrayBuffer[Card],
     discarded
   }
 
+  /** Sorts the hand by rank */
   def sortByRank(): Unit = {
     _cards = _cards.sortBy(-_.rank.order)
   }
 
+  /** Sorts the hand by suit, and within each suit from highest to lowest rank. */
   def sortBySuit(): Unit = {
-    _cards = _cards.sortBy(_.suit.toString)
+    _cards = _cards.sortBy(card => (card.suit.toString, -card.rank.order))
   }
 }

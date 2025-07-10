@@ -1,8 +1,8 @@
 package deck
 
 import cards.Card
-import cards.ranks.*
-import cards.suits.*
+import cards.ranks._
+import cards.suits._
 
 import scala.collection.mutable.ArrayBuffer
 import scala.util.Random
@@ -13,6 +13,12 @@ import scala.util.Random
  * and is automatically shuffled upon creation.
  */
 class Deck(random: Random) {
+  private val _suits: ArrayBuffer[Suit] = ArrayBuffer(new Heart, new Diamond, new Club, new Spade)
+  private val _ranks: ArrayBuffer[Rank] = ArrayBuffer(
+    new Ace, new Two, new Three, new Four, new Five, new Six, new Seven,
+    new Eight, new Nine, new Ten, new Jack, new Queen, new King
+  )
+
   /** The internal collection of cards remaining in the deck */
   private val _cards: ArrayBuffer[Card] = initializeDeck()
 
@@ -22,16 +28,9 @@ class Deck(random: Random) {
    * @return A new shuffled ArrayBuffer containing all 52 standard playing cards
    */
   private def initializeDeck(): ArrayBuffer[Card] = {
-
-    val suits: ArrayBuffer[Suit] = ArrayBuffer(new Heart, new Diamond, new Club, new Spade)
-    val ranks: ArrayBuffer[Rank] = ArrayBuffer(
-      new Ace, new Two, new Three, new Four, new Five, new Six, new Seven,
-      new Eight, new Nine, new Ten, new Jack, new Queen, new King
-    )
-
     var deck: ArrayBuffer[Card] = ArrayBuffer[Card]()
-    for (suit <- suits) {
-      for (rank <- ranks) {
+    for (suit <- _suits) {
+      for (rank <- _ranks) {
         deck += new Card(rank, suit)
       }
     }
@@ -61,4 +60,21 @@ class Deck(random: Random) {
 
   /** Getter for number of cards remaining in the deck */
   def remainingCards: Int = _cards.size
+
+  override def toString: String = {
+
+    val lines = _suits.map { suit =>
+      val row = _ranks.map { rank =>
+        val card = new Card(rank, suit)
+        if (cards.contains(card))
+          f"${card.toString}%-6s"
+        else
+          " " * 6
+      }.mkString(", ")
+      s"${suit.symbol} $row"
+    }
+
+    lines.mkString("\n")
+  }
+
 }

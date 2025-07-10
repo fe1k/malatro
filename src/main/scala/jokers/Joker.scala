@@ -26,6 +26,9 @@ trait Joker {
   /** Gets the description of the joker's ability. */
   def description: String
 
+  /** Getter for name */
+  def name: String
+
   /** Applies a score modifier based on a Club suit card. */
   def applyEffectToSuit(club: Club, score: Score): Score
 

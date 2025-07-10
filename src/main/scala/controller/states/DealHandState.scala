@@ -28,8 +28,7 @@ class DealHandState(context: GameController) extends AbstractGameState(context) 
     context.setState(new DealHandState(context))
   }
 
-  /**
-   * Handles the card dealing logic with exception recovery.
+  /** Handles the card dealing logic with exception recovery.
    *
    * For the first deal in a round:
    * 1. Resets the deck and player's hand
@@ -45,7 +44,6 @@ class DealHandState(context: GameController) extends AbstractGameState(context) 
    */
   override def deal(): Unit = {
     try {
-      // On first deal of round, reset hand and assign jokers
       if (context.firstDealInRound) {
         context.deck = new Deck(context.seed)
         context.playerHand = new Hand(ArrayBuffer[Card](), ArrayBuffer[Joker]())

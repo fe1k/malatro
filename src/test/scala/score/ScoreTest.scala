@@ -46,6 +46,10 @@ class ScoreTest extends FunSuite {
     assertNotEquals(score, nonScoreObject)
   }
 
+  test("toString - should return formatted string") {
+    assertEquals(score.toString, "127 chips x 10 mult = 1270")
+  }
+
   test("chips - should return the correct chip amount as Int type") {
     assertEquals(score.chips, 127)
   }

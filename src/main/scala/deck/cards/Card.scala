@@ -1,7 +1,7 @@
 package deck.cards
 
 import deck.cards.ranks.Rank
-import deck.cards.suits.Suit
+import deck.cards.suits.{Club, Diamond, Heart, Spade, Suit}
 import jokers.Joker
 import score.Score
 

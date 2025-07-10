@@ -11,9 +11,10 @@
    * @param _description Description of joker's ability
    */
   abstract class AbstractJoker(protected val _description: String, protected val _name: String) extends Joker {
-
-    /** Getter for description */
+    
     def description: String = _description
+    
+    def name: String = _name
 
     /** Checks if two jokers are equal (same description) */
     override def equals(obj: Any): Boolean = {
@@ -25,7 +26,7 @@
       }
     }
 
-    override def toString: String = s"$_name: [$_description]"
+    override def toString: String = s"$_name: $_description"
 
     def applyEffectToSuit(club: Club, score: Score): Score = score
     def applyEffectToSuit(diamond: Diamond, score: Score): Score = score

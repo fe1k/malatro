@@ -1,7 +1,6 @@
 package controller.states
 
-/**
- * Defines the interface for all game states, including
+/** Defines the interface for all game states, including
  * the transitions between phases and the core actions
  * that each state must implement.
  */

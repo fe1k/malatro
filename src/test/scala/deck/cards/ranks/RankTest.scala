@@ -48,4 +48,18 @@ class RankTest extends munit.FunSuite {
   test("equals - a rank should be equal to itself") {
     assertEquals(ace, ace)
   }
+
+  test("hashCode - should match order.hashCode") {
+    assertEquals(ace.hashCode, ace.order.hashCode)
+  }
+
+  test("label - should return rank's label as string") {
+    assertEquals(ace.label, "A")
+    assertEquals(two.label, "2")
+  }
+
+  test("toString - should return same as label") {
+    assertEquals(ace.toString, ace.label)
+    assertEquals(two.toString, two.label)
+  }
 }
